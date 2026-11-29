@@ -2,6 +2,28 @@
 // Re-run after adding news:  node scripts/build-news-index.mjs
 export const NEWS = [
   {
+    "slug": "2026-11-29-chiangmai-airport-romance-scam-ai-photos-woman-63-tourist-police-30k",
+    "title": "ตำรวจท่องเที่ยวเชียงใหม่ช่วยหญิงวัย 63 รอรับ \"แฟนต่างชาติ\" ที่สนามบิน พบโรแมนซ์สแกมใช้รูป AI สูญกว่า 3 หมื่น",
+    "date": "2026-11-28",
+    "provinces": [
+      "chiang-mai"
+    ]
+  },
+  {
+    "slug": "2026-11-29-nonthaburi-call-center-fake-court-pension-face-scan-retired-official-819k",
+    "title": "แก๊งคอลฯ อ้างเบิกบำนาญ หลอกอดีตข้าราชการระดับสูงกรอก \"รหัสเบิกจ่าย\" สแกนหน้า สูญ 819,985 บาท",
+    "date": "2026-11-28",
+    "provinces": [
+      "nonthaburi"
+    ]
+  },
+  {
+    "slug": "2026-11-29-police-spokesman-gen-z-ai-deepfake-4-checks-3-steps-1441",
+    "title": "โฆษก ตร. เตือน Gen Z รู้ทันมิจฉาชีพยุค AI-Deepfake เปิด 4 วิธีตรวจสอบ 3 ขั้นตอนเมื่อถูกขู่",
+    "date": "2026-11-28",
+    "provinces": []
+  },
+  {
     "slug": "2026-11-28-aoc-1441-openchat-merchant-card-scam-online-sellers-6m",
     "title": "AOC 1441 เตือนกลโกง OpenChat หลอกแม่ค้าทำบัตรร้านค้า สูญกว่า 6 ล้าน",
     "date": "2026-11-26",

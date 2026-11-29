@@ -163,6 +163,9 @@ const BLOG_SLUGS = [
 ];
 
 const NEWS_SLUGS = [
+  '2026-11-29-nonthaburi-call-center-fake-court-pension-face-scan-retired-official-819k',
+  '2026-11-29-chiangmai-airport-romance-scam-ai-photos-woman-63-tourist-police-30k',
+  '2026-11-29-police-spokesman-gen-z-ai-deepfake-4-checks-3-steps-1441',
   '2026-11-28-cyber-police-khonkaen-sichomphu-mule-account-car-3-suspects-1500-baht',
   '2026-11-28-cib-bangkoknoi-mule-account-50-second-hand-clothes-line-group-2-1m',
   '2026-11-28-aoc-1441-openchat-merchant-card-scam-online-sellers-6m',
