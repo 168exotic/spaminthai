@@ -1,13 +1,13 @@
 // GET /sitemap.xml — dynamic sitemap with top reported numbers from KV.
 
 import { PROVINCES, isPrimaryProvince } from '../province/provinces.js';
-import { codeHasReports, MIN_REPORTED_FOR_INDEX } from '../province/render-province-page.js';
+import { codeHasReports, MIN_REPORTED_FOR_INDEX, INDEX_TEMPLATE_PAGES } from '../province/render-province-page.js';
 import { MOBILE_PREFIXES } from './carrier.js';
 import { getAllNumbersCached } from './kv-scan.js';
 import { listMonths } from '../monthly/render-monthly-page.js';
 
 const SITE = 'https://spaminthai.com';
-const CACHE_KEY = 'seo:sitemap:xml:v2';
+const CACHE_KEY = 'seo:sitemap:xml:v3';
 
 // Number pages (/check/<number>) are templated pages. While the site is under AdSense review they are not
 // advertised in the sitemap or robots.txt (they stay live and indexable). Set to true after approval and
@@ -369,12 +369,12 @@ export async function buildSitemapXml(env) {
       const page = await env.SPAM_KV.list({ prefix: 'num:' + p, limit: MIN_REPORTED_FOR_INDEX });
       hasReports = page.keys.length >= MIN_REPORTED_FOR_INDEX;
     } catch { /* keep listed on error */ }
-    if (!hasReports) continue;
+    if (!hasReports || !INDEX_TEMPLATE_PAGES) continue;
     lines.push(urlEntry(`/prefix/${p}`, { priority: '0.8', changefreq: 'daily', lastmod }));
   }
 
   lines.push(urlEntry('/monthly', { priority: '0.85', changefreq: 'weekly', lastmod }));
-  for (const ym of listMonths()) {
+  for (const ym of INDEX_TEMPLATE_PAGES ? listMonths() : []) {
     lines.push(urlEntry(`/monthly/${ym}`, { priority: '0.8', changefreq: 'weekly', lastmod }));
   }
 

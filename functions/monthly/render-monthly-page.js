@@ -6,7 +6,7 @@
 import { assess } from '../api/risk-assess.js';
 import { identifyCarrier, MOBILE_PREFIXES } from '../api/carrier.js';
 import { getAllNumbersCached, bulkGetJson } from '../api/kv-scan.js';
-import { esc, fmt, page, html } from '../province/render-province-page.js';
+import { esc, fmt, page, html, INDEX_TEMPLATE_PAGES } from '../province/render-province-page.js';
 
 const SITE = 'https://spaminthai.com';
 const PLAY = 'https://play.google.com/store/apps/details?id=com.jarvis.callblocker';
@@ -233,7 +233,7 @@ ${s.categories.length ? `<section class="pv-sec"><h2>หลอกแบบไห
       ] : []),
     ],
   };
-  return html(page({ title, desc, canonical, schema, body: STAT_STYLE + body, robots: s.reported ? '' : 'noindex,follow' }), 200, isCurrent ? 1800 : 86400);
+  return html(page({ title, desc, canonical, schema, body: STAT_STYLE + body, robots: INDEX_TEMPLATE_PAGES && s.reported ? '' : 'noindex, follow' }), 200, isCurrent ? 1800 : 86400);
 }
 
 export function renderMonthlyIndex() {
