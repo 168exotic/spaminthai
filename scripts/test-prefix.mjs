@@ -2,7 +2,7 @@
 /** Tests for /prefix SEO pages (no real KV). */
 import { MOBILE_PREFIXES } from '../functions/api/carrier.js';
 import { matchPrefixPath, renderPrefixPage, renderPrefixIndex, reportedForPrefix } from '../functions/prefix/render-prefix-page.js';
-import { matchProvincePath } from '../functions/province/render-province-page.js';
+import { matchProvincePath, INDEX_TEMPLATE_PAGES } from '../functions/province/render-province-page.js';
 import { buildSitemapXml } from '../functions/api/sitemap.js';
 
 const store = new Map([
@@ -62,7 +62,7 @@ const idx = await renderPrefixIndex().text();
 check('index links all prefixes', MOBILE_PREFIXES.every((p) => idx.includes(`href="/prefix/${p}"`)));
 
 const xml = await buildSitemapXml(env);
-check('sitemap has /prefix pages', xml.includes('<loc>https://spaminthai.com/prefix</loc>') && xml.includes('/prefix/065</loc>'));
+check('sitemap has /prefix index; detail pages follow INDEX_TEMPLATE_PAGES', xml.includes('<loc>https://spaminthai.com/prefix</loc>') && xml.includes('/prefix/065</loc>') === INDEX_TEMPLATE_PAGES);
 
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

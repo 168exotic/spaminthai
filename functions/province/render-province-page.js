@@ -47,6 +47,13 @@ export function matchProvincePath(path) {
  */
 export const MIN_REPORTED_FOR_INDEX = 5;
 
+/**
+ * /prefix/<nnn> and /monthly/<yyyy-mm> are built from one template each. While the site is under AdSense
+ * review they are served noindex (so normalizePage also drops the ad script) and left out of the sitemap,
+ * so the review weighs the blog and news articles. Set to true after approval.
+ */
+export const INDEX_TEMPLATE_PAGES = false;
+
 /** Cheap check for the sitemap: does this landline area code have enough reported numbers to be indexable? */
 export async function codeHasReports(env, code) {
   try {

@@ -3,6 +3,7 @@
 import { listMonths, matchMonthlyPath, thaiMonthLabel, bangkokMonth, computeMonthlyStats, renderMonthlyPage, renderMonthlyIndex } from '../functions/monthly/render-monthly-page.js';
 import { buildNumbersSitemapIndexXml, buildNumbersSitemapXml, handleNumbersSitemapGet, buildSitemapXml } from '../functions/api/sitemap.js';
 import { bulkGetJson } from '../functions/api/kv-scan.js';
+import { INDEX_TEMPLATE_PAGES } from '../functions/province/render-province-page.js';
 
 const NOW = Date.parse('2026-10-15T05:00:00Z');
 const store = new Map([
@@ -41,11 +42,11 @@ check('title has thai month', html.includes('<title>เบอร์มิจฉ�
 check('lists top number', html.includes('/check/0655084765'));
 check('links prefix page', html.includes('href="/prefix/065"'));
 check('Google Play, no APK', html.includes('play.google.com/store/apps/details?id=com.jarvis.callblocker') && !/\.apk|href="\/download/.test(html));
-check('indexable when data', !html.includes('noindex'));
+check('indexable when data (if INDEX_TEMPLATE_PAGES)', !html.includes('noindex') === INDEX_TEMPLATE_PAGES);
 check('current month cached with TTL key', store.has('seo:monthly:2026-10'));
 
 const july = await (await renderMonthlyPage('2026-07', env, NOW)).text();
-check('empty month is noindex', july.includes('<meta name="robots" content="noindex,follow">'));
+check('empty month is noindex', july.includes('<meta name="robots" content="noindex, follow">'));
 check('future month 404', (await renderMonthlyPage('2027-01', env, NOW)).status === 404);
 check('index lists months', renderMonthlyIndex && (await renderMonthlyIndex().text()).includes('href="/monthly/2026-07"'));
 
