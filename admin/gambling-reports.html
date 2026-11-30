@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>รายงานเว็บพนัน | SpamInThai Admin</title>
+<link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64">
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--line:#334155;--text:#f8fafc;--muted:#94a3b8;--accent:#f43f5e;--ok:#22c55e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,'IBM Plex Sans Thai',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6}
+.wrap{max-width:1200px;margin:0 auto;padding:24px 16px}
+h1{font-size:1.4rem;margin-bottom:4px}h2{font-size:1.05rem;margin-bottom:10px}
+.sub{color:var(--muted);font-size:.9rem;margin-bottom:20px}
+.nav{font-size:.85rem;margin-bottom:16px}.nav a{color:#93c5fd;text-decoration:none;margin-right:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.login{display:grid;gap:10px;max-width:360px}
+input[type=password],input[type=text],input[type=date]{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0b1220;color:var(--text);font:inherit}
+.login input{width:100%}
+button{border:none;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:600;font:inherit}
+.btn-primary{background:var(--accent);color:#fff}.btn-ok{background:#16a34a;color:#fff}.btn-ghost{background:#334155;color:#fff}
+.btn-sm{padding:6px 10px;font-size:.82rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:14px}
+.toolbar label{display:grid;gap:2px;font-size:.75rem;color:var(--muted)}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.76rem}
+td.url{word-break:break-all;font-family:ui-monospace,monospace;font-size:.78rem}
+.hidden{display:none!important}.err{color:#fca5a5;font-size:.85rem;margin-top:8px}
+.empty{color:var(--muted);padding:24px;text-align:center}.meta{font-size:.85rem;color:var(--muted)}
+.printhead{display:none}
+@media print{
+  :root{--bg:#fff;--card:#fff;--line:#999;--text:#000;--muted:#333}
+  body{background:#fff;color:#000;font-size:11pt}
+  .nav,.toolbar,#loginCard,.noprint{display:none!important}
+  .card{border:none;padding:0}
+  .printhead{display:block;margin-bottom:12px}
+  th,td{border:1px solid #999;padding:5px}
+  a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 class="noprint">🎰 รายงานเว็บพนันจากผู้ใช้แอป</h1>
+  <p class="sub noprint">ข้อมูลทุกรายการถูกสำรองไว้ 2 ชุด (KV + R2) · ไม่เก็บตัวตนผู้แจ้ง · ใช้ปุ่ม “ดาวน์โหลด CSV” หรือ “พิมพ์ / บันทึก PDF” เพื่อนำไปยื่นตำรวจ (บช.สอท. / thaipoliceonline.go.th)</p>
+  <div class="nav"><a href="/admin/tips">→ tips</a><a href="/admin/disputes">→ disputes</a><a href="/admin/sms-reports">→ sms</a><a href="/admin/live">→ live</a></div>
+
+  <div id="loginCard" class="card login">
+    <label for="adminKey">รหัสผ่านแอดมิน</label>
+    <input type="password" id="adminKey" placeholder="TIP_ADMIN_PASSWORD" autocomplete="current-password">
+    <button class="btn-primary" id="loginBtn" type="button">เข้าสู่ระบบ</button>
+    <p class="err hidden" id="loginErr">รหัสผ่านไม่ถูกต้อง</p>
+    <p class="err hidden" id="configErr">ยังไม่ได้ตั้งค่า <code>TIP_ADMIN_PASSWORD</code></p>
+  </div>
+
+  <div id="app" class="hidden">
+    <div class="printhead">
+      <h2>รายการเว็บไซต์ที่ผู้ใช้แจ้งว่าเป็นเว็บพนันออนไลน์</h2>
+      <p>รวบรวมจากรายงานของผู้ใช้แอป SpamInThai (spaminthai.com) — เป็นข้อมูลที่ผู้ใช้แจ้งเข้ามา ยังไม่ผ่านการพิสูจน์ข้อเท็จจริง</p>
+      <p id="printMeta"></p>
+    </div>
+
+    <div class="card">
+      <div class="toolbar">
+        <label>ตั้งแต่วันที่<input type="date" id="fromDate"></label>
+        <label>ถึงวันที่<input type="date" id="toDate"></label>
+        <label>โดเมน<input type="text" id="hostFilter" placeholder="example.com"></label>
+        <label>ค้นหา<input type="text" id="qFilter" placeholder="คำในลิงก์/รายละเอียด"></label>
+        <button class="btn-ghost btn-sm" id="refreshBtn" type="button">ค้นหา / รีเฟรช</button>
+        <button class="btn-ok btn-sm" id="csvBtn" type="button">⬇ ดาวน์โหลด CSV</button>
+        <button class="btn-primary btn-sm" id="printBtn" type="button">🖨 พิมพ์ / บันทึก PDF</button>
+        <button class="btn-ghost btn-sm" id="rebuildBtn" type="button" title="สร้างรายการใหม่จากข้อมูลสำรองใน KV">ซ่อมรายการ</button>
+        <button class="btn-ghost btn-sm" id="logoutBtn" type="button">ออกจากระบบ</button>
+      </div>
+      <p class="meta" id="countMeta"></p>
+    </div>
+
+    <div class="card">
+      <h2>สรุปตามเว็บไซต์</h2>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>#</th><th>เว็บไซต์ (โดเมน)</th><th>จำนวนรายงาน</th><th>แจ้งครั้งแรก</th><th>แจ้งล่าสุด</th></tr></thead>
+          <tbody id="hostsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>รายการรายงานทั้งหมด</h2>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>#</th><th>วันเวลาที่แจ้ง</th><th>ลิงก์</th><th>ช่องทางที่พบ</th><th>รายละเอียด</th><th>รหัสรายงาน</th></tr></thead>
+          <tbody id="rowsBody"></tbody>
+        </table>
+      </div>
+      <div class="empty hidden" id="emptyState">ยังไม่มีรายงาน</div>
+    </div>
+  </div>
+</div>
+
+<script src="/admin/js/gambling-reports.js"></script>
+</body>
+</html>

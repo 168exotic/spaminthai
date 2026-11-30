@@ -93,3 +93,9 @@ No build step. Deploy notes in `DEPLOY-GUIDE.md`.
 
 Every blog and news article ends with the editor credit `<p class="editor-credit" data-editor="1">` (pen name **WOE**, linking to `/about#editor`) just before `</article>`, and its Article schema uses `"author":{"@type":"Person","name":"WOE","url":"https://spaminthai.com/about#editor"}`. Copy both from an existing article when adding a new one (`scripts/blog/publish.py` already does). Do not put BOSS's real name on the site.
 - `INDEX_TEMPLATE_PAGES` in `functions/province/render-province-page.js` is `false` while the site is under AdSense review: `/prefix/<nnn>` and `/monthly/<yyyy-mm>` are served `noindex` (no ad script) and left out of the sitemap. After approval set it to `true` together with `LIST_NUMBER_PAGES`.
+
+## Gambling-website reports (app >= 3.1.8)
+
+- `POST /api/gambling-report` (`functions/api/gambling-report.js`) takes `{ url, channel, detail, deviceId, appVersion }` from the Android app, authenticated with the same `X-App-Key` / `APP_REPORT_KEY` as app phone reports. Every report is stored twice: KV `gamble:report:<ULID>` (no expiry) and R2 `gambling-reports/<YYYY>/<MM>/<ULID>.json` (`EVIDENCE_R2`).
+- Owner view: `/admin/gambling-reports` (same `TIP_ADMIN_PASSWORD` login) — filter by date/domain, download CSV, or print/save as PDF to file with the police. The data is never shown on public pages; do not publish reported domains or link to them.
+- No reporter identity is kept (salted hashes of IP and install id only). Do not add fields that identify the reporter.
