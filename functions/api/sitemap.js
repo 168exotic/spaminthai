@@ -7,12 +7,12 @@ import { getAllNumbersCached } from './kv-scan.js';
 import { listMonths } from '../monthly/render-monthly-page.js';
 
 const SITE = 'https://spaminthai.com';
-const CACHE_KEY = 'seo:sitemap:xml:v3';
+const CACHE_KEY = 'seo:sitemap:xml:v4';
 
 // Number pages (/check/<number>) are templated pages. While the site is under AdSense review they are not
 // advertised in the sitemap or robots.txt (they stay live and indexable). Set to true after approval and
 // restore the "Sitemap: https://spaminthai.com/sitemap-numbers.xml" line in robots.txt.
-export const LIST_NUMBER_PAGES = false;
+export const LIST_NUMBER_PAGES = true;
 const CACHE_TTL_SEC = 60 * 60; // 1h (per spec) — sitemap refreshes hourly
 
 const STATIC_PAGES = [
