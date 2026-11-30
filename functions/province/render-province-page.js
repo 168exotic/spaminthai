@@ -52,7 +52,7 @@ export const MIN_REPORTED_FOR_INDEX = 5;
  * review they are served noindex (so normalizePage also drops the ad script) and left out of the sitemap,
  * so the review weighs the blog and news articles. Set to true after approval.
  */
-export const INDEX_TEMPLATE_PAGES = false;
+export const INDEX_TEMPLATE_PAGES = true;
 
 /** Cheap check for the sitemap: does this landline area code have enough reported numbers to be indexable? */
 export async function codeHasReports(env, code) {
