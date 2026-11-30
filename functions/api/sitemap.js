@@ -166,6 +166,9 @@ const BLOG_SLUGS = [
 ];
 
 const NEWS_SLUGS = [
+  '2026-11-30-police-region1-nonthaburi-call-center-fake-police-teen-19-safe-break-2-96m',
+  '2026-11-30-bangkok-openchat-review-task-scam-impersonate-tv-host-woman-31-141k',
+  '2026-11-30-phetkasem-police-bangkok-fake-police-video-call-money-laundering-threat-suspect-28-100k',
   '2026-11-29-nonthaburi-call-center-fake-court-pension-face-scan-retired-official-819k',
   '2026-11-29-chiangmai-airport-romance-scam-ai-photos-woman-63-tourist-police-30k',
   '2026-11-29-police-spokesman-gen-z-ai-deepfake-4-checks-3-steps-1441',

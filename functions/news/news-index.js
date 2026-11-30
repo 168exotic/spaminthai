@@ -2,6 +2,14 @@
 // Re-run after adding news:  node scripts/build-news-index.mjs
 export const NEWS = [
   {
+    "slug": "2026-11-30-police-region1-nonthaburi-call-center-fake-police-teen-19-safe-break-2-96m",
+    "title": "แก๊งคอลฯ อ้างตำรวจขู่คดีบัญชีม้า วิดีโอคอลคุมเหยื่อวัย 19 สอนงัดตู้เซฟบ้าน สูญเงิน-ทองกว่า 2.96 ล้าน",
+    "date": "2026-11-29",
+    "provinces": [
+      "nonthaburi"
+    ]
+  },
+  {
     "slug": "2026-11-29-chiangmai-airport-romance-scam-ai-photos-woman-63-tourist-police-30k",
     "title": "ตำรวจท่องเที่ยวเชียงใหม่ช่วยหญิงวัย 63 รอรับ \"แฟนต่างชาติ\" ที่สนามบิน พบโรแมนซ์สแกมใช้รูป AI สูญกว่า 3 หมื่น",
     "date": "2026-11-28",
@@ -22,6 +30,22 @@ export const NEWS = [
     "title": "โฆษก ตร. เตือน Gen Z รู้ทันมิจฉาชีพยุค AI-Deepfake เปิด 4 วิธีตรวจสอบ 3 ขั้นตอนเมื่อถูกขู่",
     "date": "2026-11-28",
     "provinces": []
+  },
+  {
+    "slug": "2026-11-30-bangkok-openchat-review-task-scam-impersonate-tv-host-woman-31-141k",
+    "title": "มิจฉาชีพแอบอ้างพิธีกรดัง ชวนหญิงวัย 31 รีวิวสินค้าใน OpenChat หลอกโอน 10 ชม. สูญ 141,350 บาท",
+    "date": "2026-11-28",
+    "provinces": [
+      "bangkok"
+    ]
+  },
+  {
+    "slug": "2026-11-30-phetkasem-police-bangkok-fake-police-video-call-money-laundering-threat-suspect-28-100k",
+    "title": "สน.เพชรเกษมรวบผู้ต้องหาหญิงวัย 28 คดีอ้างเป็นตำรวจวิดีโอคอลขู่คดีฟอกเงิน หลอกโอน สูญกว่า 1 แสน",
+    "date": "2026-11-27",
+    "provinces": [
+      "bangkok"
+    ]
   },
   {
     "slug": "2026-11-28-aoc-1441-openchat-merchant-card-scam-online-sellers-6m",
