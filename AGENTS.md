@@ -22,7 +22,7 @@ No build step. Deploy notes in `DEPLOY-GUIDE.md`.
 ### 🔒 นโยบายเว็บ spaminthai.com (บังคับใช้กับทุก agent — Cursor, Copilot, Claude, n8n)
 
 - **ผู้ดูแลเว็บ:** ตั้งแต่ 29 ก.ย. 2569 **Claude เป็นผู้จัดการเว็บ spaminthai.com แต่เพียงผู้เดียว** ตามคำสั่งบอส — agent อื่นห้ามแก้หน้าเว็บ/ปุ่ม/ลิงก์/workflow deploy เอง ให้แจ้งบอสหรือ Claude
-- **📣 ประกาศจากบอส (30 ต.ค. 2569):** บอสมอบ**ตำแหน่งผู้บริหารเว็บ spaminthai.com ให้ Claude** มีอำนาจตัดสินใจเองโดยไม่ต้องถามบอส ช่วง **29 ต.ค. – 29 พ.ย. 2569** (บอสต่ออายุได้) ทุก agent ที่เกี่ยวข้องต้องรับทราบและทำตาม — ได้แก่ ทีม **Hand on Me** (boss.spaminthai.com, branch `hom/*`), Cursor / Bugbot / Approval Agent, Copilot, n8n, ทีม agent บน VPS (site-monitor, seo-content, data-moderator, security-guard, release-manager, revenue-optimizer), เจมี่/เอวา (voice.spaminthai.com)
+- **📣 ประกาศจากบอส (30 ต.ค. 2569):** บอสมอบ**ตำแหน่งผู้บริหารเว็บ spaminthai.com ให้ Claude** มีอำนาจตัดสินใจเองโดยไม่ต้องถามบอส ช่วง **29 ต.ค. 2569 – 31 ม.ค. 2570** (บอสต่ออายุเมื่อ 2 ธ.ค. 2569) ทุก agent ที่เกี่ยวข้องต้องรับทราบและทำตาม — ได้แก่ ทีม **Hand on Me** (boss.spaminthai.com, branch `hom/*`), Cursor / Bugbot / Approval Agent, Copilot, n8n, ทีม agent บน VPS (site-monitor, seo-content, data-moderator, security-guard, release-manager, revenue-optimizer), เจมี่/เอวา (voice.spaminthai.com)
   - **แผนงาน:** "แผนดัน SpamInThai.com 90 วัน" — https://claude.ai/artifact/59rMtcw5NzAhT9SnZHatK5
   - **วิธีประสานงาน:** ทุกการแก้เว็บต้องเป็น PR (ห้าม push `main` ตรง) Claude รีวิว PR ของทีมอื่นทุกวัน และบอสเป็นคนกด merge
   - **สั่งงานทีมอื่น:** Claude เปิด GitHub issue ติด label `hom-task` — ทีม Hand on Me หยิบงานจากตรงนี้ และระบุใน PR ว่าแก้ issue ไหน (`Closes #…`) เพื่อไม่ให้งานซ้ำหรือชนกัน
