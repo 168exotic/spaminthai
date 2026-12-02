@@ -6,6 +6,8 @@ import {
   summarizeHosts,
   reportsToCsv,
   rebuildGambleIndex,
+  handleAdminGamblingReportDelete,
+  GAMBLE_DELETIONS_KEY,
   GAMBLE_INDEX_KEY,
 } from '../functions/api/gambling-report.js';
 
@@ -30,6 +32,7 @@ class MockKV {
 class MockR2 {
   constructor(fail = false) { this.store = new Map(); this.fail = fail; }
   async put(k, v) { if (this.fail) throw new Error('r2 down'); this.store.set(k, String(v)); }
+  async delete(k) { this.store.delete(k); }
 }
 const APP_KEY = 'app-key-123';
 function req({ body, ip = '203.0.113.9', appKey = APP_KEY, adminKey, url = 'https://spaminthai.com/api/gambling-report', method = 'POST', badJson = false } = {}) {
@@ -127,6 +130,33 @@ const good = (over = {}) => ({ url: 'WWW.Bad-Bet.example/promo?x=1', channel: 's
   await env.SPAM_KV.delete(GAMBLE_INDEX_KEY);
   const rebuilt = await rebuildGambleIndex(env);
   check('rebuild restores index from report keys', rebuilt.length === 3 && JSON.parse(await env.SPAM_KV.get(GAMBLE_INDEX_KEY)).length === 3);
+}
+
+// --- admin delete ---
+{
+  const env = newEnv();
+  const ids = [];
+  for (const [i, u] of ['https://x.example/1', 'https://x.example/2'].entries()) {
+    ids.push((await (await handleGamblingReport({ request: req({ body: good({ url: u, deviceId: `del${i}` }) }), env })).json()).id);
+  }
+  const delUrl = (id) => `https://spaminthai.com/admin/api/gambling-reports/${id}/delete`;
+  const del = (id, adminKey = 'admin-pw') => handleAdminGamblingReportDelete({ request: req({ url: delUrl(id), method: 'POST', adminKey }), env, id });
+  check('delete without admin key -> 401', (await del(ids[0], null)).status === 401);
+  check('delete bad id -> 400', (await del('../etc')).status === 400);
+  check('delete unknown id -> 404', (await del('01ZZZZZZZZZZZZZZZZZZZZZZZZ')).status === 404);
+  const r = await del(ids[0]);
+  const out = await r.json();
+  check('delete -> 200 ok, backup removed', r.status === 200 && out.ok === true && out.backupDeleted === true, JSON.stringify(out));
+  check('KV record gone', (await env.SPAM_KV.get(`gamble:report:${ids[0]}`)) === null);
+  check('R2 backup gone, other kept', env.EVIDENCE_R2.store.size === 1);
+  const idx = JSON.parse(await env.SPAM_KV.get(GAMBLE_INDEX_KEY));
+  check('index entry removed', idx.length === 1 && idx[0].id === ids[1]);
+  check('host counter decremented', JSON.parse(await env.SPAM_KV.get('gamble:host:x.example')).count === 1);
+  const log = JSON.parse(await env.SPAM_KV.get(GAMBLE_DELETIONS_KEY));
+  check('deletion audit line kept (no content)', log.length === 1 && log[0].id === ids[0] && log[0].host === 'x.example' && !('url' in log[0]) && !('detail' in log[0]));
+  await del(ids[1]);
+  check('last report removed -> host counter deleted', (await env.SPAM_KV.get('gamble:host:x.example')) === null);
+  check('second delete of same id -> 404', (await del(ids[1])).status === 404);
 }
 
 // --- pure helpers ---

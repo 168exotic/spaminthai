@@ -21,6 +21,8 @@ input[type=password],input[type=text],input[type=date]{padding:10px 12px;border-
 button{border:none;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:600;font:inherit}
 .btn-primary{background:var(--accent);color:#fff}.btn-ok{background:#16a34a;color:#fff}.btn-ghost{background:#334155;color:#fff}
 .btn-sm{padding:6px 10px;font-size:.82rem}
+.btn-del{background:transparent;color:#fca5a5;border:1px solid #7f1d1d;padding:5px 10px;font-size:.8rem;white-space:nowrap}
+.btn-del.armed{background:#dc2626;color:#fff;border-color:#dc2626}
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:14px}
 .toolbar label{display:grid;gap:2px;font-size:.75rem;color:var(--muted)}
 .tablewrap{overflow-x:auto}
@@ -92,7 +94,7 @@ td.url{word-break:break-all;font-family:ui-monospace,monospace;font-size:.78rem}
       <h2>รายการรายงานทั้งหมด</h2>
       <div class="tablewrap">
         <table>
-          <thead><tr><th>#</th><th>วันเวลาที่แจ้ง</th><th>ลิงก์</th><th>ช่องทางที่พบ</th><th>รายละเอียด</th><th>รหัสรายงาน</th></tr></thead>
+          <thead><tr><th>#</th><th>วันเวลาที่แจ้ง</th><th>ลิงก์</th><th>ช่องทางที่พบ</th><th>รายละเอียด</th><th>รหัสรายงาน</th><th class="noprint"></th></tr></thead>
           <tbody id="rowsBody"></tbody>
         </table>
       </div>

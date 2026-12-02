@@ -36,7 +36,7 @@ import { handleLinkCheck, onRequestOptions as linkCheckOptions } from './functio
 import { handleSmsReport } from './functions/api/sms-report.js';
 import { handleSmsKeywords } from './functions/api/sms-keywords.js';
 import { handleAdminSmsReportsList, handleAdminSmsReportPatch } from './functions/api/admin-sms-reports.js';
-import { handleGamblingReport, handleAdminGamblingReports } from './functions/api/gambling-report.js';
+import { handleGamblingReport, handleAdminGamblingReports, handleAdminGamblingReportDelete } from './functions/api/gambling-report.js';
 import { renderNumberPage } from './functions/check/render-number-page.js';
 import {
   matchProvincePath,
@@ -235,6 +235,11 @@ async function route(request, env, url, ctx) {
     // Gambling-website reports from the app (v3.1.8) + admin list / CSV export for police filing
     if (path === '/api/gambling-report' && request.method === 'POST') return handleGamblingReport({ request, env });
     if (path === '/admin/api/gambling-reports' && request.method === 'GET') return handleAdminGamblingReports({ request, env });
+    // POST (not DELETE): detectThreat() only allows GET/HEAD/POST/PATCH/OPTIONS site-wide.
+    {
+      const m = path.match(/^\/admin\/api\/gambling-reports\/([0-9A-Za-z]{10,40})\/delete$/);
+      if (m && request.method === 'POST') return handleAdminGamblingReportDelete({ request, env, id: m[1] });
+    }
     if (path === '/api/dispute' && request.method === 'POST') return handleDisputePost({ request, env });
     if (path === '/api/stats') return handleStats(env);
 

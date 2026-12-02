@@ -2,6 +2,7 @@
 //
 //   POST /api/gambling-report            (app, X-App-Key)   -> { ok, id }
 //   GET  /admin/api/gambling-reports     (admin, X-Admin-Key) -> list / CSV export
+//   POST /admin/api/gambling-reports/<id>/delete (admin)   -> remove one report
 //
 // Purpose: users report online-gambling websites they were sent or saw advertised.
 // Every report is kept so the owner can pull the full list (CSV / print) and hand it
@@ -270,6 +271,78 @@ export async function handleAdminGamblingReports({ request, env }) {
     200,
     { 'Cache-Control': 'no-store' },
   );
+}
+
+export const GAMBLE_DELETIONS_KEY = 'gamble:deletions';
+const DELETIONS_MAX = 1000;
+const ID_RE = /^[0-9A-Za-z]{10,40}$/;
+
+/**
+ * POST /admin/api/gambling-reports/<id>/delete — remove one report (e.g. a test entry).
+ * Removes the KV record, its R2 backup, its index entry and one count from the per-site
+ * counter. A short audit line (id, host, time) is kept in gamble:deletions so the
+ * owner can see later that a report was removed; the report content itself is gone.
+ */
+export async function handleAdminGamblingReportDelete({ request, env, id }) {
+  const denied = await guardAdmin(request, env, isAdmin, json);
+  if (denied) return denied;
+  if (!ID_RE.test(String(id || ''))) return json({ error: 'bad_id' }, 400);
+
+  let record = null;
+  try {
+    const raw = await env.SPAM_KV.get(gambleReportKey(id));
+    record = raw ? JSON.parse(raw) : null;
+  } catch {
+    record = null;
+  }
+  const index = await readIndex(env);
+  const inIndex = index.find((r) => r.id === id) || null;
+  if (!record && !inIndex) return json({ error: 'not_found' }, 404);
+
+  const host = record?.host || inIndex?.host || '';
+  const createdAt = record?.created_at || inIndex?.created_at || '';
+
+  await env.SPAM_KV.delete(gambleReportKey(id));
+
+  let backupDeleted = false;
+  if (env.EVIDENCE_R2 && createdAt) {
+    try {
+      await env.EVIDENCE_R2.delete(gambleBackupKey(id, createdAt));
+      backupDeleted = true;
+    } catch {
+      backupDeleted = false;
+    }
+  }
+
+  if (inIndex) {
+    await env.SPAM_KV.put(GAMBLE_INDEX_KEY, JSON.stringify(index.filter((r) => r.id !== id)));
+  }
+
+  if (host) {
+    try {
+      const raw = await env.SPAM_KV.get(gambleHostKey(host));
+      const h = raw ? JSON.parse(raw) : null;
+      if (h) {
+        const count = (h.count || 0) - 1;
+        if (count <= 0) await env.SPAM_KV.delete(gambleHostKey(host));
+        else await env.SPAM_KV.put(gambleHostKey(host), JSON.stringify({ ...h, count }));
+      }
+    } catch {
+      // counter is advisory; the admin summary is computed from the index
+    }
+  }
+
+  try {
+    const raw = await env.SPAM_KV.get(GAMBLE_DELETIONS_KEY);
+    const log = raw ? JSON.parse(raw) : [];
+    const list = Array.isArray(log) ? log : [];
+    list.unshift({ id, host, created_at: createdAt || null, deleted_at: new Date().toISOString() });
+    await env.SPAM_KV.put(GAMBLE_DELETIONS_KEY, JSON.stringify(list.slice(0, DELETIONS_MAX)));
+  } catch {
+    // audit log is best-effort
+  }
+
+  return json({ ok: true, id, backupDeleted }, 200, { 'Cache-Control': 'no-store' });
 }
 
 export async function onRequestPost(ctx) {
