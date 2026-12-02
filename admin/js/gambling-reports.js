@@ -48,7 +48,8 @@ async function loadRows(extra = {}) {
     const tr = document.createElement('tr');
     // URLs are shown as plain text on purpose — never a clickable link to a gambling site.
     tr.innerHTML = `<td>${i + 1}</td><td>${fmt(r.created_at)}</td><td class="url">${esc(r.url)}</td>
-      <td>${esc(CHANNEL[r.channel] || r.channel || '')}</td><td>${esc(r.detail || '')}</td><td class="url">${esc(r.id)}</td>`;
+      <td>${esc(CHANNEL[r.channel] || r.channel || '')}</td><td>${esc(r.detail || '')}</td><td class="url">${esc(r.id)}</td>
+      <td class="noprint"><button type="button" class="btn-del" data-id="${esc(r.id)}">ลบ</button></td>`;
     body.appendChild(tr);
   });
 }
@@ -88,6 +89,32 @@ async function tryLogin() {
     showLogin();
   }
 }
+// Delete: first tap arms the button ("ยืนยันลบ?"), second tap within 4 s deletes.
+// No window.confirm() — works the same on phones and keeps the page scriptable.
+$('rowsBody').addEventListener('click', async (e) => {
+  const btn = e.target.closest('.btn-del');
+  if (!btn) return;
+  if (!btn.classList.contains('armed')) {
+    btn.classList.add('armed');
+    btn.textContent = 'ยืนยันลบ?';
+    clearTimeout(btn._t);
+    btn._t = setTimeout(() => { btn.classList.remove('armed'); btn.textContent = 'ลบ'; }, 4000);
+    return;
+  }
+  clearTimeout(btn._t);
+  btn.disabled = true;
+  btn.textContent = 'กำลังลบ…';
+  try {
+    const res = await api(`/admin/api/gambling-reports/${encodeURIComponent(btn.dataset.id)}/delete`, { method: 'POST' });
+    if (!res.ok) throw new Error(String(res.status));
+    await loadRows();
+  } catch (err) {
+    if (err.message === 'unauthorized') { showLogin(); return; }
+    btn.disabled = false;
+    btn.classList.remove('armed');
+    btn.textContent = 'ลบไม่สำเร็จ';
+  }
+});
 $('loginBtn').addEventListener('click', tryLogin);
 $('adminKey').addEventListener('keydown', (e) => { if (e.key === 'Enter') tryLogin(); });
 $('refreshBtn').addEventListener('click', () => loadRows());
