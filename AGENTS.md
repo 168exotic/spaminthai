@@ -101,3 +101,9 @@ Every blog and news article ends with the editor credit `<p class="editor-credit
 - `POST /api/gambling-report` (`functions/api/gambling-report.js`) takes `{ url, channel, detail, deviceId, appVersion }` from the Android app, authenticated with the same `X-App-Key` / `APP_REPORT_KEY` as app phone reports. Every report is stored twice: KV `gamble:report:<ULID>` (no expiry) and R2 `gambling-reports/<YYYY>/<MM>/<ULID>.json` (`EVIDENCE_R2`).
 - Owner view: `/admin/gambling-reports` (same `TIP_ADMIN_PASSWORD` login) — filter by date/domain, download CSV, or print/save as PDF to file with the police. The data is never shown on public pages; do not publish reported domains or link to them.
 - No reporter identity is kept (salted hashes of IP and install id only). Do not add fields that identify the reporter.
+
+## Removing a number from the report database (admin)
+
+- `/admin/disputes` has a "ลบเบอร์" button on every dispute row (and in the dispute detail) plus a box to remove any number. Two taps (the first arms "ยืนยันลบ?"). Same `TIP_ADMIN_PASSWORD` login as the other admin pages.
+- `functions/api/admin-numbers.js`: `POST /api/admin/numbers/<num>/remove` deletes `num:<num>` and `loanapp:phone:<num>` (every public surface and the app's lookup read these), keeps a snapshot in `numrm:<num>` (no expiry) and a log in `numrm:log`; with `disputeId` it also closes that dispute as approved with `number_removed: true`. `POST …/restore` puts the records back, merging any reports made since. `GET /api/admin/numbers/<num>` and `GET /api/admin/numbers-removed` feed the page.
+- The `numrm:` prefix deliberately does not start with `num:` so `list({ prefix: 'num:' })` scans (stats, sitemap, province/prefix pages) never see it. Passive call signals (D1) are not touched.

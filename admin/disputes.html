@@ -45,6 +45,19 @@ th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase}
 .err{color:#fca5a5;font-size:.85rem;margin-top:8px}
 .empty{color:var(--muted);padding:24px;text-align:center}
 a{color:#93c5fd}
+.btn-del{background:transparent;color:#fca5a5;border:1px solid #7f1d1d;white-space:nowrap}
+.btn-del.armed{background:#dc2626;color:#fff;border-color:#dc2626}
+.btn-del:disabled{opacity:.6;cursor:default}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap}
+#listWrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#listWrap table{min-width:640px}
+.rm-box{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rm-box input{flex:1;min-width:180px;max-width:280px}
+.rm-result{margin-top:10px;font-size:.9rem}
+.ok-text{color:#86efac}
+.rm-log{margin-top:12px;font-size:.85rem}
+.rm-log li{list-style:none;padding:6px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.badge.removed{background:#1e3a8a;color:#bfdbfe}
 </style>
 </head>
 <body>
@@ -63,6 +76,20 @@ a{color:#93c5fd}
   </div>
 
   <div id="app" class="hidden">
+    <div class="card">
+      <h2 style="font-size:1.05rem;margin-bottom:6px">🗑 ลบเบอร์ออกจากระบบ</h2>
+      <p class="meta" style="margin-bottom:10px">ลบรายงานทั้งหมดของเบอร์นี้ออก — หน้าเช็คเบอร์ แอป และหน้าจังหวัดจะไม่แสดงเบอร์นี้อีก (หน้าเว็บอัปเดตภายใน ~5 นาที) · กด "ลบ" แล้วกด "ยืนยันลบ?" ซ้ำ · กู้คืนได้จากรายการด้านล่าง</p>
+      <div class="rm-box">
+        <input type="text" id="rmNum" inputmode="numeric" placeholder="เบอร์ เช่น 08x-xxx-xxxx" autocomplete="off">
+        <button class="btn-ghost btn-sm" id="rmCheckBtn" type="button">ตรวจเบอร์</button>
+        <button class="btn-del btn-sm" id="rmBtn" type="button">ลบ</button>
+      </div>
+      <div class="rm-result" id="rmResult"></div>
+      <details class="rm-log" id="rmLogWrap">
+        <summary class="meta" style="cursor:pointer">เบอร์ที่ลบล่าสุด (<span id="rmLogCount">0</span>)</summary>
+        <ul id="rmLog"></ul>
+      </details>
+    </div>
     <div class="card">
       <div class="toolbar">
         <select id="statusFilter">
@@ -100,9 +127,11 @@ a{color:#93c5fd}
         <input type="text" id="adminNote" placeholder="บันทึกของแอดมิน (บังคับสำหรับ อนุมัติ/ปฏิเสธ)" style="flex:1;min-width:200px">
         <button class="btn-ok btn-sm" id="approveBtn" type="button">✓ อนุมัติ</button>
         <button class="btn-primary btn-sm" id="rejectBtn" type="button">✗ ปฏิเสธ</button>
+        <button class="btn-del btn-sm" id="detailRemoveBtn" type="button">🗑 ลบเบอร์นี้ออกจากระบบ</button>
         <button class="btn-ghost btn-sm" id="closeDetailBtn" type="button">ปิด</button>
       </div>
       <p class="err hidden" id="actionErr">ต้องกรอกบันทึกของแอดมินก่อนอนุมัติหรือปฏิเสธ</p>
+      <p class="meta" id="detailRemoveMsg"></p>
     </div>
   </div>
 </div>

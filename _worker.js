@@ -37,6 +37,7 @@ import { handleSmsReport } from './functions/api/sms-report.js';
 import { handleSmsKeywords } from './functions/api/sms-keywords.js';
 import { handleAdminSmsReportsList, handleAdminSmsReportPatch } from './functions/api/admin-sms-reports.js';
 import { handleGamblingReport, handleAdminGamblingReports, handleAdminGamblingReportDelete } from './functions/api/gambling-report.js';
+import { handleAdminNumberGet, handleAdminNumberRemove, handleAdminNumberRestore, handleAdminNumbersRemoved } from './functions/api/admin-numbers.js';
 import { renderNumberPage } from './functions/check/render-number-page.js';
 import {
   matchProvincePath,
@@ -269,6 +270,16 @@ async function route(request, env, url, ctx) {
       const id = adminDispute[1];
       if (request.method === 'GET') return handleAdminDisputeGet({ request, env, id });
       if (request.method === 'PATCH') return handleAdminDisputePatch({ request, env, id });
+    }
+    // Remove / restore a number in the report database (admin only).
+    if (path === '/api/admin/numbers-removed' && request.method === 'GET') return handleAdminNumbersRemoved({ request, env });
+    {
+      const m = path.match(/^\/api\/admin\/numbers\/([^/]{6,20})(?:\/(remove|restore))?$/);
+      if (m) {
+        if (!m[2] && request.method === 'GET') return handleAdminNumberGet({ request, env, num: m[1] });
+        if (m[2] === 'remove' && request.method === 'POST') return handleAdminNumberRemove({ request, env, num: m[1] });
+        if (m[2] === 'restore' && request.method === 'POST') return handleAdminNumberRestore({ request, env, num: m[1] });
+      }
     }
     const adminDisputeEvidence = path.match(/^\/api\/admin\/dispute-evidence\/([^/]+)$/);
     if (adminDisputeEvidence && request.method === 'GET') {
