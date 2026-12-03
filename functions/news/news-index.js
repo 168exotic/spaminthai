@@ -2,6 +2,36 @@
 // Re-run after adding news:  node scripts/build-news-index.mjs
 export const NEWS = [
   {
+    "slug": "2026-12-02-cib-crime-suppression-rayong-samutprakan-mule-account-admins-3-women-facebook-ads-42-warrants",
+    "title": "กองปราบรวบ 3 ผู้ต้องหาหญิงที่ระยอง-สมุทรปราการ ตำรวจระบุเป็นแอดมินซื้อเพจเฟซบุ๊กลงโฆษณารับซื้อ-เช่าบัญชีม้าให้เครือข่ายข้ามชาติ ศาลออกหมายจับรวม 42 หมาย",
+    "date": "2026-12-01",
+    "provinces": [
+      "bangkok",
+      "samut-prakan",
+      "rayong"
+    ]
+  },
+  {
+    "slug": "2026-12-02-cib-suphanburi-songphinong-mule-account-man-33-random-product-game-sms-line-480k",
+    "title": "ตำรวจสอบสวนกลางรวบผู้ต้องหาชายวัย 33 คดีบัญชีม้าที่สองพี่น้อง สุพรรณบุรี ตำรวจระบุโยงแก๊งส่งข้อความชวนเล่นเกม \"สุ่มสินค้า\" โอน 100 คืน 141 เสียหายรวมกว่า 480,526 บาท",
+    "date": "2026-12-01",
+    "provinces": [
+      "bangkok",
+      "suphan-buri",
+      "chiang-mai",
+      "sisaket"
+    ]
+  },
+  {
+    "slug": "2026-12-02-cyber-police-ccib2-fake-doctor-profile-stock-trading-woman-50-11-63m-refund-1-2m",
+    "title": "ตร.ไซเบอร์ สอท.2 อายัดเงินคืน 1.2 ล้านให้หญิงวัย 50 ถูกโปรไฟล์ปลอมอ้างเป็นแพทย์ชวนเทรดหุ้น สูญ 11.63 ล้าน ขอหมายจับ 18 ราย",
+    "date": "2026-11-30",
+    "provinces": [
+      "bangkok",
+      "nonthaburi"
+    ]
+  },
+  {
     "slug": "2026-11-30-police-region1-nonthaburi-call-center-fake-police-teen-19-safe-break-2-96m",
     "title": "แก๊งคอลฯ อ้างตำรวจขู่คดีบัญชีม้า วิดีโอคอลคุมเหยื่อวัย 19 สอนงัดตู้เซฟบ้าน สูญเงิน-ทองกว่า 2.96 ล้าน",
     "date": "2026-11-29",

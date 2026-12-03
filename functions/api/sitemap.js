@@ -166,6 +166,9 @@ const BLOG_SLUGS = [
 ];
 
 const NEWS_SLUGS = [
+  '2026-12-02-cib-crime-suppression-rayong-samutprakan-mule-account-admins-3-women-facebook-ads-42-warrants',
+  '2026-12-02-cib-suphanburi-songphinong-mule-account-man-33-random-product-game-sms-line-480k',
+  '2026-12-02-cyber-police-ccib2-fake-doctor-profile-stock-trading-woman-50-11-63m-refund-1-2m',
   '2026-11-30-police-region1-nonthaburi-call-center-fake-police-teen-19-safe-break-2-96m',
   '2026-11-30-bangkok-openchat-review-task-scam-impersonate-tv-host-woman-31-141k',
   '2026-11-30-phetkasem-police-bangkok-fake-police-video-call-money-laundering-threat-suspect-28-100k',
