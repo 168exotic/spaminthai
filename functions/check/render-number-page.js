@@ -1,7 +1,7 @@
 // Server-rendered SEO page for /check/:number (long-tail Thai search traffic).
 
 import { assess } from '../api/risk-assess.js';
-import { identifyCarrier, isValidThaiPhone, MOBILE_PREFIXES } from '../api/carrier.js';
+import { identifyCarrier, identifyNumberNetwork, isValidThaiPhone, MOBILE_PREFIXES } from '../api/carrier.js';
 import { PROVINCES } from '../province/provinces.js';
 import { relatedNews, thaiShortDate } from '../news/related-news.js';
 
@@ -95,7 +95,7 @@ function categoryGuideHtml(topCategory, display) {
 function aboutNumberHtml(result, display, digits) {
   const parts = [];
   if (result.networkType === 'landline') parts.push(`เบอร์ ${display} เป็นเบอร์โทรศัพท์บ้าน/สำนักงาน (ขึ้นต้น ${digits.slice(0, 2)}) ซึ่งองค์กรและบริษัทมักใช้ แต่มิจฉาชีพก็ปลอมเบอร์ลักษณะนี้ได้`);
-  else if (result.networkType === 'mobile') parts.push(`เบอร์ ${display} เป็นเบอร์โทรศัพท์มือถือ${result.carrierLabel ? ` ระบบ${result.carrierLabel}` : ''} ผู้ให้บริการระบุจากเลขขึ้นต้นตามการจัดสรรเลขหมายเดิม ผู้ใช้อาจย้ายค่ายโดยใช้เบอร์เดิมได้`);
+  else if (result.networkType === 'mobile') parts.push(`เบอร์ ${display} เป็นเบอร์โทรศัพท์มือถือ ระบุค่ายจากเลขหมายไม่ได้แน่นอน เพราะเลขขึ้นต้นแต่ละช่วงแบ่งให้หลายค่าย และผู้ใช้ย้ายค่ายโดยใช้เบอร์เดิมได้`);
   if (result.reports > 0) parts.push(`ข้อมูลในหน้านี้มาจากรายงานของผู้ใช้ ${result.reports} ครั้ง${result.freshnessLabel ? ` (${result.freshnessLabel})` : ''} คะแนนความเสี่ยงคำนวณอัตโนมัติตาม<a href="/editorial-policy">นโยบายการตรวจสอบข้อมูล</a> ไม่ใช่คำตัดสินว่าเจ้าของเบอร์กระทำผิด`);
   parts.push('ถ้านี่คือเบอร์ของคุณและข้อมูลไม่ถูกต้อง <a href="/dispute?num=' + digits + '">ยื่นคำร้องขอแก้ไข</a> ได้ ทีมงานตรวจสอบภายใน 48 ชั่วโมง');
   return `<section class="num-sec num-about"><h2>เกี่ยวกับเบอร์ ${esc(display)}</h2>${parts.map((t) => `<p>${t}</p>`).join('')}</section>`;
@@ -132,10 +132,10 @@ export function buildFaq(display, result, provinces) {
       q: `เบอร์ ${display} เป็นเบอร์ที่ไหน เครือข่ายอะไร?`,
       a: `เบอร์ ${display} เป็นเบอร์โทรศัพท์บ้าน/สำนักงาน${where} ระวัง: มิจฉาชีพสามารถปลอมเบอร์บ้านหรือใช้ VoIP โทรเข้ามาได้`
     });
-  } else if (result.carrierLabel) {
+  } else if (result.networkType === 'mobile') {
     faq.push({
       q: `เบอร์ ${display} เป็นเครือข่ายอะไร?`,
-      a: `เบอร์ ${display} เป็นเบอร์มือถือ ขึ้นต้นด้วยเลขที่ออกให้เครือข่าย ${result.carrierLabel} (เจ้าของอาจย้ายค่ายเบอร์เดิมไปแล้ว)`
+      a: `เบอร์ ${display} เป็นเบอร์มือถือ ระบุค่ายจากเลขหมายอย่างเดียวไม่ได้ เพราะเลขขึ้นต้นแต่ละช่วงแบ่งให้หลายค่าย และเจ้าของเบอร์ย้ายค่ายโดยใช้เบอร์เดิมได้ (MNP)`
     });
   }
   faq.push({
@@ -201,7 +201,7 @@ export async function renderNumberPage(number, env) {
 
   const raw = await env.SPAM_KV.get('num:' + digits);
   const data = raw ? JSON.parse(raw) : { reports: 0, categories: {}, lastReport: null };
-  const result = { number: digits, ...data, ...assess(data), ...identifyCarrier(digits) };
+  const result = { number: digits, ...data, ...assess(data), ...identifyNumberNetwork(digits) };
 
   const display = fmt(digits);
   const provinces = result.networkType === 'landline' ? provincesForNumber(digits) : [];

@@ -104,3 +104,16 @@ export function identifyCarrier(number) {
     networkType: 'unknown'
   };
 }
+
+/**
+ * Network info for ONE specific number, as shown to users (lookup result, /check/<n>).
+ * A mobile number's current network can't be known from its digits: the 3-digit
+ * ranges were split between operators and anyone can port their number (MNP).
+ * So for mobiles this returns no carrier label — only landlines keep theirs.
+ * identifyCarrier() is still used for prefix-level pages, which describe the range.
+ */
+export function identifyNumberNetwork(number) {
+  const r = identifyCarrier(number);
+  if (r.networkType === 'mobile') return { carrier: null, carrierLabel: null, networkType: 'mobile' };
+  return r;
+}
