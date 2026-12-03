@@ -2,7 +2,7 @@
 // Binding: SPAM_KV -> KV namespace (wrangler.jsonc)
 
 import { assess } from './risk-assess.js';
-import { identifyCarrier, isValidThaiPhone, normalizeThaiNumber } from './carrier.js';
+import { identifyNumberNetwork, isValidThaiPhone, normalizeThaiNumber } from './carrier.js';
 import { lookupSignalRisk, thaiLocalToE164 } from './signals.js';
 import {
   checkRateLimit,
@@ -137,7 +137,7 @@ export async function onRequestGet({ request, env }) {
         topCategory: scored.topCategory,
         freshness: scored.freshness,
         freshnessLabel: scored.freshnessLabel,
-        ...identifyCarrier(value),
+        ...identifyNumberNetwork(value),
       });
       // Owner-dispute caveat: surfaced on /check once an admin approves a dispute.
       if (numData.disputed_status === 'approved') {
@@ -154,7 +154,7 @@ export async function onRequestGet({ request, env }) {
         verdict: loanHit.data.risk === 'high' ? 'danger' : 'caution',
         label: loanHit.data.name,
         advice: `รายงานว่าเป็น ${loanHit.data.type || 'สแปม'}`,
-        ...identifyCarrier(value),
+        ...identifyNumberNetwork(value),
       });
     }
   }

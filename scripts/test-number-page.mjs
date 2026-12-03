@@ -45,6 +45,11 @@ const rg = relatedGuides({ topCategory: 'callcenter' }, '0651234567');
 check('related: 065 + callcenter first, max 4, unique', rg[0].href === '/blog/numbers-065-scam' && rg[1].href === '/guide/call-center-scam' && rg.length === 4 && new Set(rg.map((g) => g.href)).size === 4, JSON.stringify(rg));
 check('related links internal only', relatedGuides({}, '0812345678').every((g) => g.href.startsWith('/')));
 
+// Mobile numbers: no guessed network (ranges are shared + numbers can be ported)
+check('mobile page shows no network stat', !html.includes('<small>เครือข่าย</small>') && !/\(AIS\)|\(ทรู\)|\(ดีแทค\)/.test(html));
+check('mobile page explains network cannot be known', html.includes('ระบุค่ายจากเลขหมายไม่ได้แน่นอน'));
+const p089 = await (await renderNumberPage('0899265665', env)).text();
+check('089 number not labelled ทรู', !p089.includes('ทรู') && !p089.includes('<small>เครือข่าย</small>'));
 const land = await (await renderNumberPage('076123456', env)).text();
 check('landline formatted', land.includes('076-123-456'));
 check('landline links province page', land.includes('href="/phuket"'));

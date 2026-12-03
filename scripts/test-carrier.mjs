@@ -1,6 +1,6 @@
 // Unit tests for Thai carrier lookup in functions/api/carrier.js
 // Run with: npm test
-import { identifyCarrier, isValidThaiPhone, normalizeThaiNumber } from '../functions/api/carrier.js';
+import { identifyCarrier, identifyNumberNetwork, isValidThaiPhone, normalizeThaiNumber } from '../functions/api/carrier.js';
 
 let passed = 0;
 let failed = 0;
@@ -62,6 +62,13 @@ check('reject 8-digit landline', isValidThaiPhone('02123456') === false);
 {
   const r = identifyCarrier('123');
   check('too short returns null carrier', r.carrier === null, JSON.stringify(r));
+}
+
+{
+  const m = identifyNumberNetwork('0899265665');
+  check('per-number: mobile has no carrier label', m.carrierLabel === null && m.carrier === null && m.networkType === 'mobile', JSON.stringify(m));
+  const l = identifyNumberNetwork('021234567');
+  check('per-number: landline keeps its label', l.networkType === 'landline' && l.carrierLabel === 'เบอร์บ้าน/สำนักงาน');
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);
