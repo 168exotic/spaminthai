@@ -2,6 +2,27 @@
 // Re-run after adding news:  node scripts/build-news-index.mjs
 export const NEWS = [
   {
+    "slug": "2026-12-04-acsc-fbi-disruption-week-myanmar-scam-compounds-40-cut-50-suspects-231m",
+    "title": "ACSC-FBI ตัดสัญญาณ 40 จุดฐานสแกมเมอร์เมียนมา รวบผู้ต้องหา 50 ราย อายัดเงินดิจิทัลราว 231 ล้าน",
+    "date": "2026-12-03",
+    "provinces": []
+  },
+  {
+    "slug": "2026-12-04-acsc-saves-students-operation-5-networks-54-suspects-18-7m-seized",
+    "title": "ปฏิบัติการ ACSC ปิดเกมลวงนักศึกษา รวบผู้ต้องหา 54 ราย 5 เครือข่าย ยึด-อายัดกว่า 18.7 ล้าน",
+    "date": "2026-12-03",
+    "provinces": []
+  },
+  {
+    "slug": "2026-12-04-cib-tcsd-chatuchak-mule-account-woman-24-gold-trading-scam-6m",
+    "title": "บก.ปอท.รวบผู้ต้องหาหญิงวัย 24 หมายจับศาลนครปฐม ตำรวจระบุโยงบัญชีม้าหลอกเทรดทองกว่า 6 ล้าน",
+    "date": "2026-12-02",
+    "provinces": [
+      "bangkok",
+      "nakhon-pathom"
+    ]
+  },
+  {
     "slug": "2026-11-30-police-region1-nonthaburi-call-center-fake-police-teen-19-safe-break-2-96m",
     "title": "แก๊งคอลฯ อ้างตำรวจขู่คดีบัญชีม้า วิดีโอคอลคุมเหยื่อวัย 19 สอนงัดตู้เซฟบ้าน สูญเงิน-ทองกว่า 2.96 ล้าน",
     "date": "2026-11-29",
