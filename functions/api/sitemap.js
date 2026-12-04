@@ -38,6 +38,9 @@ const THIN_NOINDEX = new Set([
 ]);
 
 const BLOG_SLUGS = [
+  'fake-hotel-buffet-voucher-booking',
+  'fake-car-tax-insurance-renewal-page',
+  'emergency-sos-medical-id-phone-setup',
   'nfc-tap-card-on-phone-scam',
   'lost-pet-lost-item-post-finder-scam',
   'family-new-number-guess-who-scam',
