@@ -166,6 +166,9 @@ const BLOG_SLUGS = [
 ];
 
 const NEWS_SLUGS = [
+  '2026-12-04-acsc-fbi-disruption-week-myanmar-scam-compounds-40-cut-50-suspects-231m',
+  '2026-12-04-acsc-saves-students-operation-5-networks-54-suspects-18-7m-seized',
+  '2026-12-04-cib-tcsd-chatuchak-mule-account-woman-24-gold-trading-scam-6m',
   '2026-11-30-police-region1-nonthaburi-call-center-fake-police-teen-19-safe-break-2-96m',
   '2026-11-30-bangkok-openchat-review-task-scam-impersonate-tv-host-woman-31-141k',
   '2026-11-30-phetkasem-police-bangkok-fake-police-video-call-money-laundering-threat-suspect-28-100k',
