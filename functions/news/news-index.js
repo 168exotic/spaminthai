@@ -2,6 +2,15 @@
 // Re-run after adding news:  node scripts/build-news-index.mjs
 export const NEWS = [
   {
+    "slug": "2026-12-05-cyber-police-chiangrai-udonthani-fake-cyber-superintendent-gold-trading-scam-3-warrants-9-8m",
+    "title": "ตร.ไซเบอร์ค้น 4 จุดเชียงราย-อุดรธานี รวบผู้ต้องหาตามหมายจับ 3 ราย ตำรวจระบุโยงแก๊งแอบอ้างเป็นผู้กำกับไซเบอร์หลอกลงทุนเทรดทอง เสียหายเกือบ 10 ล้าน",
+    "date": "2026-12-04",
+    "provinces": [
+      "chiang-rai",
+      "udon-thani"
+    ]
+  },
+  {
     "slug": "2026-12-04-acsc-fbi-disruption-week-myanmar-scam-compounds-40-cut-50-suspects-231m",
     "title": "ACSC-FBI ตัดสัญญาณ 40 จุดฐานสแกมเมอร์เมียนมา รวบผู้ต้องหา 50 ราย อายัดเงินดิจิทัลราว 231 ล้าน",
     "date": "2026-12-03",
