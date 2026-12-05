@@ -38,6 +38,9 @@ const THIN_NOINDEX = new Set([
 ]);
 
 const BLOG_SLUGS = [
+  'free-trial-subscription-trap-cancel',
+  'gift-card-topup-code-payment-scam',
+  'courier-job-cash-pickup-mule',
   'fake-hotel-buffet-voucher-booking',
   'fake-car-tax-insurance-renewal-page',
   'emergency-sos-medical-id-phone-setup',
