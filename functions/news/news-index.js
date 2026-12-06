@@ -2,6 +2,16 @@
 // Re-run after adding news:  node scripts/build-news-index.mjs
 export const NEWS = [
   {
+    "slug": "2026-12-06-cib-crime-suppression-sim-box-malaysian-financier-4-thai-suspects-21-devices",
+    "title": "กองปราบฯ รวบ 4 ผู้ต้องหาชาวไทยคดี SIM Box ใน 3 จังหวัด ตำรวจระบุนายทุนมาเลเซียจ้างเช่าห้องตั้งเครื่อง ยึดไปก่อนหน้า 21 เครื่อง",
+    "date": "2026-12-05",
+    "provinces": [
+      "kalasin",
+      "chonburi",
+      "narathiwat"
+    ]
+  },
+  {
     "slug": "2026-12-05-cyber-police-chiangrai-udonthani-fake-cyber-superintendent-gold-trading-scam-3-warrants-9-8m",
     "title": "ตร.ไซเบอร์ค้น 4 จุดเชียงราย-อุดรธานี รวบผู้ต้องหาตามหมายจับ 3 ราย ตำรวจระบุโยงแก๊งแอบอ้างเป็นผู้กำกับไซเบอร์หลอกลงทุนเทรดทอง เสียหายเกือบ 10 ล้าน",
     "date": "2026-12-04",
@@ -9,6 +19,12 @@ export const NEWS = [
       "chiang-rai",
       "udon-thani"
     ]
+  },
+  {
+    "slug": "2026-12-06-krungthai-warns-read-numbers-trick-face-voice-recorded-ai-impersonation",
+    "title": "ธนาคารกรุงไทยเตือนมุกใหม่ ขอให้ช่วยอ่านตัวเลขบนมือถือ อาจถูกแอบบันทึกหน้า-เสียงไปสร้าง AI สวมรอย",
+    "date": "2026-12-04",
+    "provinces": []
   },
   {
     "slug": "2026-12-04-acsc-fbi-disruption-week-myanmar-scam-compounds-40-cut-50-suspects-231m",

@@ -172,6 +172,8 @@ const BLOG_SLUGS = [
 ];
 
 const NEWS_SLUGS = [
+  '2026-12-06-cib-crime-suppression-sim-box-malaysian-financier-4-thai-suspects-21-devices',
+  '2026-12-06-krungthai-warns-read-numbers-trick-face-voice-recorded-ai-impersonation',
   '2026-12-05-cyber-police-chiangrai-udonthani-fake-cyber-superintendent-gold-trading-scam-3-warrants-9-8m',
   '2026-12-04-acsc-fbi-disruption-week-myanmar-scam-compounds-40-cut-50-suspects-231m',
   '2026-12-04-acsc-saves-students-operation-5-networks-54-suspects-18-7m-seized',
