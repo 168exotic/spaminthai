@@ -38,6 +38,9 @@ const THIN_NOINDEX = new Set([
 ]);
 
 const BLOG_SLUGS = [
+  'openchat-expose-shame-groups-parents',
+  'fake-profile-impersonation-what-to-do',
+  'cloud-storage-full-phishing',
   'fake-official-home-visit-door-scam',
   'buy-used-phone-checklist-before-paying',
   'seller-shop-registration-fee-openchat-scam',
