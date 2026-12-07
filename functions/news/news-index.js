@@ -2,6 +2,23 @@
 // Re-run after adding news:  node scripts/build-news-index.mjs
 export const NEWS = [
   {
+    "slug": "2026-12-07-cyber-police-udonthani-vietnamese-sextortion-video-call-6-suspects-5m-per-month",
+    "title": "ตร.ไซเบอร์-ตม.ค้นบ้านอุดรธานี พบผู้ต้องหาเวียดนาม 6 ราย ตำรวจระบุหลอกวิดีโอคอลลามกแล้วขู่เรียกเงิน",
+    "date": "2026-12-07",
+    "provinces": [
+      "udon-thani"
+    ]
+  },
+  {
+    "slug": "2026-12-07-metro-police-huaikhwang-chinese-suspect-chonburi-warrant-gold-app-1-4m",
+    "title": "สืบนครบาล 6 รวบผู้ต้องหาชาวจีนหมายจับศาลชลบุรี ตำรวจระบุโยงคดีหลอกโอน 1.4 ล้าน นำเงินซื้อทองผ่านแอป",
+    "date": "2026-12-07",
+    "provinces": [
+      "bangkok",
+      "chonburi"
+    ]
+  },
+  {
     "slug": "2026-12-06-cib-crime-suppression-sim-box-malaysian-financier-4-thai-suspects-21-devices",
     "title": "กองปราบฯ รวบ 4 ผู้ต้องหาชาวไทยคดี SIM Box ใน 3 จังหวัด ตำรวจระบุนายทุนมาเลเซียจ้างเช่าห้องตั้งเครื่อง ยึดไปก่อนหน้า 21 เครื่อง",
     "date": "2026-12-05",
