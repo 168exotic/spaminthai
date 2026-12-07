@@ -38,6 +38,9 @@ const THIN_NOINDEX = new Set([
 ]);
 
 const BLOG_SLUGS = [
+  'calendar-spam-invite-remove-iphone-android',
+  'health-product-phone-live-sales-elderly',
+  'recycled-number-calls-for-previous-owner',
   'fake-official-home-visit-door-scam',
   'buy-used-phone-checklist-before-paying',
   'seller-shop-registration-fee-openchat-scam',
