@@ -38,6 +38,7 @@ const THIN_NOINDEX = new Set([
 ]);
 
 const BLOG_SLUGS = [
+  'fake-online-fortune-teller-scam',
   'calendar-spam-invite-remove-iphone-android',
   'health-product-phone-live-sales-elderly',
   'recycled-number-calls-for-previous-owner',
