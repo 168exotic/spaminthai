@@ -178,6 +178,7 @@ const BLOG_SLUGS = [
 ];
 
 const NEWS_SLUGS = [
+  '2026-12-08-acsc-weekly-29-nov-5-dec-6261-cases-300m-impersonation-103m',
   '2026-12-07-cyber-police-udonthani-vietnamese-sextortion-video-call-6-suspects-5m-per-month',
   '2026-12-07-metro-police-huaikhwang-chinese-suspect-chonburi-warrant-gold-app-1-4m',
   '2026-12-06-cib-crime-suppression-sim-box-malaysian-financier-4-thai-suspects-21-devices',

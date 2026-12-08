@@ -2,6 +2,12 @@
 // Re-run after adding news:  node scripts/build-news-index.mjs
 export const NEWS = [
   {
+    "slug": "2026-12-08-acsc-weekly-29-nov-5-dec-6261-cases-300m-impersonation-103m",
+    "title": "ACSC เผยสัปดาห์ 29 พ.ย.–5 ธ.ค. 2569 คดีโกงออนไลน์ 6,261 คดี เสียหายกว่า 300 ล้าน คดีแอบอ้างบุคคลอื่น-เจ้าหน้าที่รัฐเสียหายสูงสุดกว่า 103 ล้าน",
+    "date": "2026-12-08",
+    "provinces": []
+  },
+  {
     "slug": "2026-12-07-cyber-police-udonthani-vietnamese-sextortion-video-call-6-suspects-5m-per-month",
     "title": "ตร.ไซเบอร์-ตม.ค้นบ้านอุดรธานี พบผู้ต้องหาเวียดนาม 6 ราย ตำรวจระบุหลอกวิดีโอคอลลามกแล้วขู่เรียกเงิน",
     "date": "2026-12-07",
