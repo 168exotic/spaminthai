@@ -38,6 +38,9 @@ const THIN_NOINDEX = new Set([
 ]);
 
 const BLOG_SLUGS = [
+  'whatsapp-account-hijack-verification-code',
+  'bereavement-scam-family-of-deceased',
+  'bank-account-lock-unlock-feature',
   'calendar-spam-invite-remove-iphone-android',
   'health-product-phone-live-sales-elderly',
   'recycled-number-calls-for-previous-owner',
