@@ -38,6 +38,9 @@ const THIN_NOINDEX = new Set([
 ]);
 
 const BLOG_SLUGS = [
+  'credit-card-limit-increase-offer-call-scam',
+  'online-handyman-cleaner-deposit-scam',
+  'filter-scam-sms-android-iphone',
   'whatsapp-account-hijack-verification-code',
   'bereavement-scam-family-of-deceased',
   'bank-account-lock-unlock-feature',

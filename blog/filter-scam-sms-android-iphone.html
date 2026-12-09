@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-adsense-account" content="ca-pub-2455374115304550">
+<title>วิธีกรอง SMS หลอกลวงและ SMS ขยะ บน Android และ iPhone ทีละขั้นตอน | SpamInThai</title>
+<meta name="description" content="ตั้งค่ากรอง SMS หลอกลวงบน iPhone, Google Messages และ Samsung Messages ทีละขั้น วิธีบล็อกและรายงานผู้ส่ง ข้อจำกัดของตัวกรอง และเช็กลิสต์ตั้งค่ามือถือพ่อแม่">
+<link rel="canonical" href="https://spaminthai.com/blog/filter-scam-sms-android-iphone">
+<meta property="og:title" content="วิธีกรอง SMS หลอกลวงและ SMS ขยะ บน Android และ iPhone ทีละขั้นตอน">
+<meta property="og:description" content="ตั้งค่ากรอง SMS หลอกลวงบน iPhone, Google Messages และ Samsung Messages ทีละขั้น วิธีบล็อกและรายงานผู้ส่ง ข้อจำกัดของตัวกรอง และเช็กลิสต์ตั้งค่ามือถือพ่อแม่">
+<meta property="og:url" content="https://spaminthai.com/blog/filter-scam-sms-android-iphone">
+<meta property="og:image" content="https://spaminthai.com/assets/blog/filter-scam-sms-android-iphone.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://spaminthai.com/assets/blog/filter-scam-sms-android-iphone.jpg">
+<link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/theme.css">
+<link rel="stylesheet" href="/assets/layout.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "image": "https://spaminthai.com/assets/blog/filter-scam-sms-android-iphone.jpg", "headline": "วิธีกรอง SMS หลอกลวงและ SMS ขยะ บน Android และ iPhone ทีละขั้นตอน", "description": "ตั้งค่ากรอง SMS หลอกลวงบน iPhone, Google Messages และ Samsung Messages ทีละขั้น วิธีบล็อกและรายงานผู้ส่ง ข้อจำกัดของตัวกรอง และเช็กลิสต์ตั้งค่ามือถือพ่อแม่", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "inLanguage": "th-TH", "author": {"@type": "Person", "name": "WOE", "url": "https://spaminthai.com/about#editor"}, "publisher": {"@type": "Organization", "name": "SpamInThai", "logo": {"@type": "ImageObject", "url": "https://spaminthai.com/assets/logo.png"}}, "mainEntityOfPage": "https://spaminthai.com/blog/filter-scam-sms-android-iphone"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ตั้งค่ากรอง SMS แล้ว ยังมี SMS หลอกลวงหลุดเข้ามา เป็นเพราะอะไร", "acceptedAnswer": {"@type": "Answer", "text": "ตัวกรองในเครื่องตัดสินจากผู้ส่ง เนื้อหา และรายงานของผู้ใช้คนอื่น ข้อความชุดใหม่ที่ยังไม่มีใครรายงาน ข้อความที่ใช้ชื่อผู้ส่งเลียนแบบหน่วยงาน หรือข้อความจากสถานีฐานปลอม อาจหลุดเข้ามาได้ ตัวกรองจึงช่วยลดจำนวน แต่ไม่แทนกฎ \"ไม่กดลิงก์ใน SMS\""}}, {"@type": "Question", "name": "เปิดกรองผู้ส่งที่ไม่รู้จักบน iPhone แล้ว จะพลาด OTP หรือข้อความจากขนส่งไหม", "acceptedAnswer": {"@type": "Answer", "text": "ไม่ถึงกับหาย ข้อความยังเข้าเครื่อง แต่ถูกแยกไปอยู่ในรายการผู้ส่งที่ไม่รู้จัก และอาจไม่มีการแจ้งเตือน ถ้ารอรหัสหรือข้อความสำคัญ ให้เปิดดูในรายการนั้น หรือกด \"ทำเครื่องหมายว่ารู้จัก\" กับผู้ส่งที่ใช้ประจำ"}}, {"@type": "Question", "name": "กดรายงานสแปมใน Google Messages แล้ว ข้อมูลอะไรถูกส่งออกไป", "acceptedAnswer": {"@type": "Answer", "text": "ตามหน้าช่วยเหลือของ Google จะส่งเบอร์ผู้ส่งและข้อความล่าสุดจากผู้ส่งนั้นไม่เกิน 10 ข้อความ ไม่ส่งข้อความที่คุณตอบกลับ และไม่ผูกชื่อหรือเบอร์ของคุณกับรายงาน ผู้ส่งจะไม่รู้ว่าคุณรายงาน"}}, {"@type": "Question", "name": "บล็อกผู้ส่งที่เป็นชื่อ เช่น ชื่อที่อ้างเป็นธนาคาร ได้ไหม", "acceptedAnswer": {"@type": "Answer", "text": "บล็อกได้ในหลายแอป แต่ควรระวัง เพราะชื่อผู้ส่งเดียวกันอาจถูกใช้ทั้งข้อความจริงและข้อความปลอม การบล็อกอาจทำให้พลาดข้อความจริงจากหน่วยงานนั้น ทางที่ดีกว่าคือรายงานสแปม ลบข้อความ และเช็กเรื่องบัญชีผ่านแอปทางการแทน"}}, {"@type": "Question", "name": "ควรติดตั้งแอปกรอง SMS เพิ่มไหม", "acceptedAnswer": {"@type": "Answer", "text": "ทำได้ถ้าจำเป็น แต่ให้เลือกแอปจากร้านค้าทางการ อ่านสิทธิ์ที่ขอให้ดี และระวังแอปที่ขอสิทธิ์อ่านข้อความทั้งหมดหรือสิทธิ์การช่วยเหลือพิเศษโดยไม่จำเป็น เพราะ SMS มีทั้ง OTP และข้อความแจ้งเงินเข้าออก"}}]}]</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2455374115304550" crossorigin="anonymous"></script>
+<script src="/assets/ga4.js" defer></script>
+</head>
+<body class="site-body">
+<header class="site-header">
+  <div class="site-header__inner">
+    <a href="/" class="site-brand">
+      <picture class="site-brand__logo">
+        <source srcset="/assets/logo-64.webp" type="image/webp">
+        <img src="/assets/logo-64.png" alt="SpamInThai" width="40" height="40">
+      </picture>
+      <span class="site-brand__text">
+        <span class="site-brand__title">SpamInThai</span>
+        <span class="site-brand__tag">บล็อกสายมิจฉาชีพ · SMS · ลิงก์อันตราย</span>
+      </span>
+    </a>
+    <form class="site-search" action="/search" method="get" role="search"><input class="site-search__input" type="search" name="q" placeholder="ค้นหาเบอร์ บทความ ข่าว" aria-label="ค้นหาเบอร์โทร บทความ ข่าว และหมวดหมู่" autocomplete="off" enterkeyhint="search" maxlength="80"><button class="site-search__btn" type="submit" aria-label="ค้นหา"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></button></form>
+    <nav class="site-nav" aria-label="หลัก">
+      <a href="/check" class="site-nav__link site-nav__link--primary">เช็คเบอร์โทร</a>
+      <a href="/news" class="site-nav__link">ข่าวสาร</a>
+      <a href="/blog" class="site-nav__link">บทความ</a>
+      <a href="/report" class="site-nav__link">แจ้งเบาะแส</a>
+      <a href="https://play.google.com/store/apps/details?id=com.jarvis.callblocker" target="_blank" rel="noopener noreferrer" class="site-nav__link">ดาวน์โหลดแอป</a>
+      <a class="site-nav__link site-nav__link--apk" data-download href="https://play.google.com/store/apps/details?id=com.jarvis.callblocker" target="_blank" rel="noopener noreferrer">ดาวน์โหลดบน Google Play</a>
+    </nav>
+  </div>
+  <div class="site-header__mobile">
+    <a href="/check" class="site-tab">เช็คเบอร์โทร</a>
+    <a href="/news" class="site-tab">ข่าวสาร</a>
+    <a href="/blog" class="site-tab site-tab--active">บทความ</a>
+    <a href="/report" class="site-tab">แจ้งเบาะแส</a>
+    <a href="https://play.google.com/store/apps/details?id=com.jarvis.callblocker" target="_blank" rel="noopener noreferrer" class="site-tab site-tab--apk" data-download>ดาวน์โหลดบน Google Play</a>
+  </div>
+</header>
+<main class="site-main site-main--wide">
+<article class="wrap" style="max-width:760px;margin:0 auto">
+<p class="crumb"><a href="/">หน้าแรก</a> · <a href="/blog/">บทความ</a></p>
+<h1>วิธีกรอง SMS หลอกลวงและ SMS ขยะ บน Android และ iPhone ทีละขั้นตอน</h1>
+<p class="meta">เผยแพร่ 9 ธันวาคม 2569 · ทีมงาน SpamInThai · อ้างอิง<a href="/editorial-policy">นโยบายการตรวจสอบข้อมูล</a></p>
+<figure class="post-hero"><img src="/assets/blog/filter-scam-sms-android-iphone.webp" width="1200" height="630" alt="วิธีกรอง SMS หลอกลวงและ SMS ขยะ บน Android และ iPhone ทีละขั้นตอน" fetchpriority="high"></figure>
+<div class="share-bar share-bar--top" data-url="https://spaminthai.com/blog/filter-scam-sms-android-iphone" data-title="วิธีกรอง SMS หลอกลวงและ SMS ขยะ บน Android และ iPhone ทีละขั้นตอน"><span>แชร์บทความนี้:</span><a class="s-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fspaminthai.com%2Fblog%2Ffilter-scam-sms-android-iphone%3Futm_source%3Dline%26utm_medium%3Dshare%26utm_campaign%3Dblog" target="_blank" rel="noopener noreferrer">LINE</a><a class="s-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fspaminthai.com%2Fblog%2Ffilter-scam-sms-android-iphone%3Futm_source%3Dfacebook%26utm_medium%3Dshare%26utm_campaign%3Dblog" target="_blank" rel="noopener noreferrer">Facebook</a><a class="s-x" href="https://x.com/intent/post?url=https%3A%2F%2Fspaminthai.com%2Fblog%2Ffilter-scam-sms-android-iphone&amp;text=%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%A3%E0%B8%AD%E0%B8%87%20SMS%20%E0%B8%AB%E0%B8%A5%E0%B8%AD%E0%B8%81%E0%B8%A5%E0%B8%A7%E0%B8%87%E0%B9%81%E0%B8%A5%E0%B8%B0%20SMS%20%E0%B8%82%E0%B8%A2%E0%B8%B0%20%E0%B8%9A%E0%B8%99%20Android%20%E0%B9%81%E0%B8%A5%E0%B8%B0%20iPhone%20%E0%B8%97%E0%B8%B5%E0%B8%A5%E0%B8%B0%E0%B8%82%E0%B8%B1%E0%B9%89%E0%B8%99%E0%B8%95%E0%B8%AD%E0%B8%99" target="_blank" rel="noopener noreferrer">X</a><button type="button" class="s-copy">คัดลอกลิงก์</button><button type="button" class="s-native" hidden>แชร์…</button></div>
+<p class="lead"><strong>คำตอบสั้น:</strong> มือถือทุกเครื่องมีตัวกรอง SMS ในตัวที่ฟรีและเปิดได้ในไม่กี่นาที บน iPhone ให้เปิดการคัดกรองผู้ส่งที่ไม่รู้จัก (iOS 26 เรียกว่า Screen Unknown Senders ส่วน iOS 18 และก่อนหน้าคือ Filter Unknown Senders) และตัวกรองสแปม บน Android ที่ใช้ Google Messages ให้ตรวจว่าเปิด Spam and scam protection อยู่ ส่วน Samsung Messages ให้ใช้เมนูบล็อกเบอร์และสแปม จากนั้นฝึกนิสัย "รายงานแล้วลบ" ทุกครั้งที่เจอข้อความแปลก แต่ต้องจำไว้ว่าตัวกรองไม่เคยกันได้ร้อยเปอร์เซ็นต์ กฎสุดท้ายที่ใช้ได้เสมอคือไม่กดลิงก์ใน SMS และไม่ให้ OTP กับใคร</p>
+
+<p>บทความนี้เน้นการตั้งค่าที่ทำได้จริง พร้อมบอกว่าแต่ละเมนูทำอะไร ทำอะไรไม่ได้ และควรใช้คู่กับนิสัยแบบไหน ชื่อเมนูอ้างอิงจากหน้าช่วยเหลือของ Apple, Google และ Samsung ณ ธันวาคม 2569 เมนูภาษาไทยในเครื่องของคุณอาจแปลต่างไปเล็กน้อย และอาจย้ายตำแหน่งเมื่ออัปเดตระบบ ถ้าหาไม่เจอ ให้พิมพ์คำว่า "สแปม" "Spam" หรือ "ไม่รู้จัก" ในช่องค้นหาของหน้าการตั้งค่า</p>
+
+<h2>ตัวกรอง SMS ในมือถือทำงานอย่างไร (และทำไมต้องรู้ก่อนตั้งค่า)</h2>
+<p>ตัวกรองข้อความในมือถือไม่ได้ "รู้" ว่าข้อความไหนเป็นของมิจฉาชีพ มันประเมินจากหลายสัญญาณรวมกัน เช่น ผู้ส่งอยู่ในรายชื่อผู้ติดต่อหรือเคยคุยกันมาก่อนไหม เนื้อหามีลักษณะคล้ายสแปมที่เคยถูกรายงานหรือไม่ และมีผู้ใช้คนอื่นกดรายงานผู้ส่งรายนี้มากแค่ไหน ผลที่ได้จึงแบ่งเป็นสามแบบหลัก</p>
+<ul>
+<li><strong>แยกกล่อง:</strong> ข้อความยังเข้าเครื่อง แต่ไปอยู่ในกล่องผู้ส่งที่ไม่รู้จักหรือกล่องสแปม ไม่ปนกับแชทหลัก และมักไม่เด้งแจ้งเตือน</li>
+<li><strong>ติดป้ายเตือน:</strong> ข้อความยังอยู่ในแชทหลัก แต่มีแถบเตือนว่าน่าจะเป็นสแปมหรือกลโกง พร้อมปุ่มรายงาน</li>
+<li><strong>บล็อก:</strong> ผู้ส่งที่คุณบล็อกเองจะไม่ส่งข้อความมารบกวนอีก บางแอปยังเก็บข้อความไว้ในโฟลเดอร์ที่ถูกบล็อกให้ย้อนดูได้</li>
+</ul>
+<p>สิ่งที่ควรเข้าใจคือ ตัวกรองเก่งกับ "สแปมเก่า" ที่มีคนรายงานแล้ว แต่ช้ากับ "สแปมใหม่" ที่เพิ่งเริ่มส่ง ช่วงชั่วโมงแรกของแคมเปญหลอกลวงจึงเป็นช่วงที่ข้อความหลุดเข้ากล่องหลักได้มากที่สุด และนี่คือเหตุผลที่การกดรายงานของเราแต่ละคนมีความหมาย เพราะช่วยให้ตัวกรองของคนอื่นจับได้เร็วขึ้น</p>
+
+<h2>iPhone: ตั้งค่ากรอง SMS ทีละขั้น</h2>
+<p>iPhone มีการตั้งค่าสำคัญสองส่วน คือการคัดกรองผู้ส่งที่ไม่รู้จัก และตัวกรองสแปม วิธีเปิดต่างกันตามเวอร์ชัน iOS ดูเวอร์ชันได้ที่ การตั้งค่า &gt; ทั่วไป &gt; เกี่ยวกับ</p>
+<p><strong>iOS 26</strong></p>
+<ol>
+<li>เปิด <strong>การตั้งค่า (Settings)</strong> แตะ <strong>แอป (Apps)</strong> แล้วเลือก <strong>ข้อความ (Messages)</strong></li>
+<li>เลื่อนลงไปที่หัวข้อ <strong>ผู้ส่งที่ไม่รู้จัก (Unknown Senders)</strong> แล้วเปิด <strong>Screen Unknown Senders</strong> ข้อความจากเบอร์หรือผู้ส่งที่ไม่อยู่ในรายชื่อและไม่เคยคุยกันจะถูกแยกไปอีกรายการ</li>
+<li>ในหน้าเดียวกัน ตรวจว่า <strong>Filter Spam</strong> เปิดอยู่ (Apple ระบุว่าเปิดเป็นค่าเริ่มต้นใน iOS 26) ข้อความที่ระบบสงสัยว่าเป็นสแปมจะไปอยู่ในรายการสแปม และ Apple ระบุว่าจะยังตอบหรือกดลิงก์ในข้อความนั้นไม่ได้จนกว่าจะย้ายกลับไปกล่องหลัก ซึ่งเป็นด่านกันพลาดที่ดีมาก</li>
+<li>อีกทางหนึ่งคือเปิดแอปข้อความ แตะปุ่ม <strong>ตัวกรอง (Filters)</strong> แล้วเลือก <strong>Manage Filtering</strong> จะเจอสวิตช์ชุดเดียวกัน</li>
+</ol>
+<p>Apple ระบุว่า Screen Unknown Senders ปิดอยู่เป็นค่าเริ่มต้นใน iOS 26 แต่ถ้าเคยเปิด Filter Unknown Senders ไว้ตอนใช้ iOS 18 ระบบจะเปิดให้ต่อหลังอัปเดต</p>
+<p><strong>iOS 18 และก่อนหน้า</strong></p>
+<ol>
+<li>iOS 18 ไปที่ การตั้งค่า &gt; แอป &gt; ข้อความ ส่วน iOS 17 หรือเก่ากว่าไปที่ การตั้งค่า &gt; ข้อความ</li>
+<li>เลื่อนหาหัวข้อการกรองข้อความ แล้วเปิด <strong>กรองผู้ส่งที่ไม่รู้จัก (Filter Unknown Senders)</strong></li>
+<li>ในแอปข้อความ แตะ <strong>ตัวกรอง</strong> ที่มุมบนเพื่อสลับดูรายการผู้ส่งที่รู้จัก ผู้ส่งที่ไม่รู้จัก และรายการอื่นที่เครื่องรองรับ</li>
+</ol>
+<p><strong>จัดการข้อความที่ถูกแยกไว้</strong></p>
+<ul>
+<li><strong>ย้ายผู้ส่งที่ใช้จริงออกจากกล่องไม่รู้จัก:</strong> แตะ ตัวกรอง &gt; ผู้ส่งที่ไม่รู้จัก เปิดแชทนั้น แล้วแตะ <strong>Mark as Known</strong> (ทำเครื่องหมายว่ารู้จัก) เหมาะกับผู้ส่งที่คุณยืนยันเองแล้ว เช่น ร้านที่ใช้ประจำ</li>
+<li><strong>กู้ข้อความที่ถูกจัดเป็นสแปมผิด:</strong> แตะ ตัวกรอง &gt; สแปม เลือกข้อความ แตะ Not Spam แล้วเลือกย้ายกลับกล่องหลัก ทำเฉพาะเมื่อมั่นใจว่าเป็นข้อความจริง</li>
+<li><strong>บล็อกผู้ส่ง:</strong> เปิดแชท แตะชื่อหรือเบอร์ด้านบน เลื่อนลงแล้วแตะ <strong>บล็อกผู้โทรนี้ (Block Caller)</strong> ดูหรือยกเลิกรายการที่บล็อกได้ที่ การตั้งค่า &gt; ความเป็นส่วนตัวและความปลอดภัย &gt; ผู้ติดต่อที่ถูกบล็อก (เมนูนี้อ้างอิง iOS 26 เวอร์ชันเก่าอาจอยู่ในหน้าการตั้งค่าโทรศัพท์หรือข้อความ)</li>
+<li><strong>รายงานขยะ:</strong> ถ้าข้อความเป็น iMessage จากผู้ส่งที่ไม่อยู่ในรายชื่อ ใต้ข้อความมักมีลิงก์รายงานขยะให้กด ส่วน SMS ธรรมดา ตัวเลือกขึ้นกับเวอร์ชัน iOS และผู้ให้บริการ ถ้าไม่มีปุ่มรายงาน ให้บล็อกแล้วลบ</li>
+</ul>
+<p class="box">iPhone ยังมีตัวเลือก Text Message Filter สำหรับแอปกรองข้อความของผู้พัฒนาภายนอก (อยู่ใน Manage Filtering ของ iOS 26) ถ้าจะใช้ ให้ติดตั้งจาก App Store เท่านั้น และเลือกแอปที่อธิบายชัดว่าจัดการข้อมูลข้อความอย่างไร ไม่จำเป็นต้องติดตั้งถ้าตัวกรองในเครื่องเพียงพอแล้ว</p>
+
+<h2>Android ที่ใช้ Google Messages: เปิดการป้องกันสแปมและกลโกง</h2>
+<p>มือถือ Android หลายยี่ห้อใช้ Google Messages เป็นแอปข้อความหลัก (ไอคอนฟองคำพูดสีน้ำเงิน) Google ระบุว่าการป้องกันสแปมเปิดอยู่แล้วในโหมดมาตรฐาน แต่ควรเข้าไปตรวจดูสักครั้ง</p>
+<ol>
+<li>เปิด Google Messages แตะ <strong>รูปโปรไฟล์หรือตัวอักษรย่อ</strong> ที่มุมบนขวา</li>
+<li>เลือก <strong>การตั้งค่า Messages (Messages settings)</strong> &gt; <strong>Protection &amp; Safety</strong> &gt; <strong>Spam and scam protection</strong> (บางเครื่องแสดงเป็น Spam &amp; scam protection)</li>
+<li>เลือกระดับการป้องกัน ระหว่าง Enhanced, Standard หรือไม่ป้องกัน สำหรับผู้ใช้ทั่วไปและผู้สูงอายุ แนะนำให้อย่างน้อยเป็น Standard ห้ามเลือกไม่ป้องกัน</li>
+</ol>
+<p><strong>รายงานและบล็อกข้อความ</strong></p>
+<ul>
+<li><strong>จากหน้ารายการแชท:</strong> กดค้างที่แชทที่ต้องการ แตะ <strong>บล็อก (Block)</strong> แล้วเลือกรายงานสแปม และกดตกลง</li>
+<li><strong>จากในแชท:</strong> แตะเมนูเพิ่มเติม (จุดสามจุด) &gt; รายละเอียด (Details) &gt; <strong>Block &amp; report spam</strong></li>
+<li><strong>รายงานโดยไม่บล็อก:</strong> ทำได้ เหมาะกับกรณีที่ผู้ส่งเป็นชื่อหน่วยงานที่อาจส่งข้อความจริงมาด้วย</li>
+<li><strong>ดูข้อความที่ถูกกรอง:</strong> ข้อความที่ถูกบล็อกหรือสงสัยว่าเป็นสแปมจะอยู่ในโฟลเดอร์ <strong>Spam &amp; blocked</strong> เปิดได้จากเมนูหลักของแอป (ตำแหน่งปุ่มต่างกันตามเวอร์ชัน)</li>
+</ul>
+<p>เรื่องความเป็นส่วนตัวที่หลายคนกังวล หน้าช่วยเหลือของ Google ระบุว่าเมื่อรายงานสแปม จะส่งเบอร์ผู้ส่งและข้อความล่าสุดจากผู้ส่งนั้นไม่เกิน 10 ข้อความ รหัสประเทศ แต่ไม่ส่งข้อความที่คุณตอบกลับ และไม่ผูกชื่อหรือเบอร์ของคุณกับรายงาน บางกรณีอาจมีการส่งข้อมูลผู้ส่งและข้อความล่าสุดไปยังผู้ให้บริการเครือข่ายด้วย ถ้าข้อความนั้นมีข้อมูลส่วนตัวของคุณ เช่น ชื่อ-นามสกุลที่มิจฉาชีพใส่มา ก็ควรรู้ว่าข้อความนั้นจะถูกส่งไปในรายงาน</p>
+
+<h2>Samsung Messages: บล็อกเบอร์ ผู้ส่ง และคำที่ไม่ต้องการ</h2>
+<p>มือถือ Samsung Galaxy บางเครื่องใช้แอป Samsung Messages เป็นค่าเริ่มต้น บางเครื่องใช้ Google Messages ให้ดูว่าเปิดแอปไหนอยู่ก่อน ถ้าเป็น Google Messages ให้ทำตามหัวข้อก่อนหน้า</p>
+<ol>
+<li><strong>บล็อกจากแชท:</strong> เปิด Samsung Messages กดค้างที่แชท แตะ <strong>เพิ่มเติม (More)</strong> &gt; <strong>บล็อก (Block)</strong> แล้วยืนยัน</li>
+<li><strong>บล็อกจากการตั้งค่า:</strong> แตะเมนูจุดสามจุด &gt; <strong>การตั้งค่า</strong> &gt; <strong>บล็อกหมายเลขและสแปม (Block numbers and spam)</strong> &gt; <strong>บล็อกหมายเลข</strong> พิมพ์เบอร์แล้วกดเพิ่ม</li>
+<li><strong>ตรวจรายการที่บล็อก:</strong> เข้าเมนู บล็อกหมายเลขและสแปม ชุดเดียวกัน</li>
+<li><strong>บล็อกคำหรือวลี:</strong> บางรุ่นและบางเวอร์ชันของ One UI มีตัวเลือกบล็อกข้อความที่มีคำที่กำหนดอยู่ในเมนูเดียวกัน แต่ไม่ได้มีในทุกเครื่อง ถ้าไม่เจอก็ข้ามไปได้</li>
+</ol>
+<p><strong>ถ้าเครื่องให้บล็อกตามคำได้ ควรใส่คำแบบไหน</strong> ใช้คำที่ข้อความจริงแทบไม่ใช้ แต่ข้อความหลอกลวงใช้บ่อย เช่น คำชวนแอดไลน์ คำว่าเครดิตฟรี หรือคำชวนรับเงินคืนโดยกดลิงก์ อย่าใส่คำกว้างเกินไป เช่น "บัญชี" "พัสดุ" หรือ "รหัส" เพราะจะไปบล็อกข้อความจริงจากธนาคาร ขนส่ง และ OTP ทำให้ล็อกอินหรือรับของไม่ได้ ควรเริ่มจาก 3-5 คำ แล้วเช็กโฟลเดอร์ข้อความที่ถูกบล็อกหลังผ่านไปหนึ่งสัปดาห์ว่าไม่มีข้อความสำคัญติดอยู่</p>
+
+<h2>สิ่งที่ตัวกรองทำไม่ได้: 5 ช่องที่ SMS หลอกลวงยังหลุดเข้ามา</h2>
+<ul>
+<li><strong>ข้อความจากสถานีฐานปลอม:</strong> กลุ่มคนร้ายที่ใช้เครื่องส่งสัญญาณปลอมในรถ ส่ง SMS ตรงเข้ามือถือที่อยู่ใกล้ ๆ โดยไม่ผ่านระบบของค่ายมือถือ ข้อความแบบนี้จึงไม่ผ่านการคัดกรองของเครือข่าย และอาจโผล่ในแชทเดียวกับข้อความจริง อ่านวิธีรับมือเฉพาะเรื่องนี้ได้ใน<a href="/blog/sms-blaster-fake-base-station">บทความสถานีฐานปลอม SMS Blaster</a></li>
+<li><strong>ชื่อผู้ส่งที่เลียนแบบหน่วยงาน:</strong> ถ้าชื่อผู้ส่งตรงกับผู้ส่งที่คุณเคยได้รับจริง ตัวกรองผู้ส่งที่ไม่รู้จักของ iPhone อาจถือว่าเป็นผู้ส่งที่คุ้นเคย วิธีสังเกตข้อความที่อ้างเป็นธนาคารอยู่ใน<a href="/blog/fake-bank-sms">บทความ SMS ปลอมจากธนาคาร</a></li>
+<li><strong>แคมเปญใหม่ที่ยังไม่มีใครรายงาน:</strong> ตัวกรองต้องใช้เวลาเรียนรู้ ข้อความชุดแรกจึงหลุดได้</li>
+<li><strong>ข้อความจากเบอร์คนรู้จักที่ถูกยึดบัญชี:</strong> ถ้าบัญชีหรือเบอร์ของเพื่อนถูกนำไปใช้ ข้อความจะมาจากผู้ติดต่อในเครื่อง ตัวกรองไม่แยกให้</li>
+<li><strong>แอปแชทอื่น:</strong> ตัวกรองของแอปข้อความไม่ครอบคลุม LINE หรือแอปแชทอื่น ซึ่งมีการตั้งค่าความเป็นส่วนตัวแยกต่างหาก</li>
+</ul>
+<p>ในฝั่งระบบ ข่าวเดือนตุลาคม 2568 รายงานว่า กสทช. สั่งให้ผู้ให้บริการเครือข่ายใช้มาตรการคัดกรอง SMS เช่น แยกผู้ส่งในและต่างประเทศ ยืนยันตัวตนผู้ส่งในประเทศ และใช้ระบบ SMS Firewall คัดกรองเนื้อหาเสี่ยง มาตรการระดับเครือข่ายช่วยลดข้อความได้อีกชั้น แต่ก็ใช้กับข้อความที่ไม่ผ่านเครือข่าย เช่น จากสถานีฐานปลอม ไม่ได้ ตัวกรองในเครื่องและนิสัยของผู้ใช้จึงยังสำคัญ</p>
+
+<h2>นิสัย 4 ข้อที่ทำให้ตัวกรองฉลาดขึ้น</h2>
+<ol>
+<li><strong>รายงาน อย่าแค่ลบ:</strong> การลบทำให้กล่องข้อความสะอาด แต่การรายงานช่วยให้ตัวกรองจับข้อความแบบเดียวกันในเครื่องคนอื่นได้ ใช้เวลาไม่ถึง 5 วินาที</li>
+<li><strong>ไม่ตอบกลับ แม้แต่คำว่า STOP:</strong> สำหรับข้อความที่ดูเป็นหลอกลวง การตอบกลับเป็นการยืนยันว่าเบอร์นี้มีคนใช้ ยกเว้นข้อความโฆษณาจากร้านที่คุณสมัครเองซึ่งมีวิธียกเลิกที่ชัดเจน ส่วน SMS บริการเสริมที่ถูกคิดเงิน ดูวิธีจัดการใน<a href="/blog/mobile-value-added-service-sms-charges">บทความ SMS บริการเสริมคิดเงิน</a></li>
+<li><strong>ไม่ย้ายข้อความออกจากกล่องสแปมเพื่อกดลิงก์:</strong> ถ้าอยากรู้ว่าเรื่องในข้อความจริงไหม ให้เปิดแอปหรือเว็บทางการที่พิมพ์เอง ไม่ใช่ย้ายข้อความกลับมาแล้วกด หรือดูวิธี<a href="/blog/check-link-safe-before-click">ตรวจลิงก์ก่อนคลิก</a></li>
+<li><strong>เช็กโฟลเดอร์ที่ถูกกรองสัปดาห์ละครั้ง:</strong> เพื่อดูว่ามีข้อความจริงติดอยู่ไหม และกด "รู้จัก" กับผู้ส่งที่ยืนยันแล้ว ตัวกรองจะแม่นขึ้นสำหรับเครื่องของคุณ</li>
+</ol>
+
+<h2>แจ้งหน่วยงานเมื่อไหร่ และแจ้งที่ไหน</h2>
+<p>ข้อความหลอกลวงส่วนใหญ่ แค่รายงานในแอปแล้วลบก็พอ แต่มีบางกรณีที่ควรแจ้งต่อ</p>
+<ul>
+<li><strong>ยังไม่ได้กดหรือกรอกอะไร:</strong> รายงานในแอปและลบ ถ้าข้อความหรือสายที่ตามมาเป็นเบอร์มือถือจริง สามารถ<a href="/check">เช็คเบอร์</a>และ<a href="/report">รายงานเบอร์</a>บน SpamInThai เพื่อเตือนคนอื่น</li>
+<li><strong>ถูกส่งข้อความรบกวนซ้ำ หรือถูกคิดเงินจาก SMS ที่ไม่ได้สมัคร:</strong> ติดต่อศูนย์บริการของค่ายมือถือที่คุณใช้ผ่านเบอร์ทางการ หรือร้องเรียนสำนักงาน กสทช. ที่สายด่วน 1200</li>
+<li><strong>กดลิงก์แล้วกรอกรหัส ข้อมูลบัตร หรือโอนเงิน:</strong> โทรธนาคารผ่านเบอร์หลังบัตรหรือในแอปทันที แล้วแจ้งศูนย์ต่อต้านการฉ้อโกงออนไลน์ (AOC) 1441 และทำตาม<a href="/blog/scammed-what-to-do">เช็กลิสต์เมื่อโดนหลอกโอนเงิน</a> ช่องทางอื่นรวมไว้ใน<a href="/blog/report-hotlines-1441-1155-1212">บทความรวมสายด่วน</a></li>
+<li><strong>ได้ SMS รหัส OTP ทั้งที่ไม่ได้ขอ:</strong> ห้ามบอกรหัสใคร และอ่านขั้นตอนใน<a href="/blog/unrequested-otp-sms-what-to-do">บทความ OTP ที่ไม่ได้ขอ</a></li>
+</ul>
+<p>ก่อนลบข้อความที่ทำให้เสียหาย ให้แคปหน้าจอให้เห็นชื่อผู้ส่ง เวลา และข้อความทั้งหมดไว้เป็นหลักฐานก่อน อย่ากดลิงก์เพื่อเปิดดูหน้าเว็บ</p>
+<p class="box">ข้อมูลในหัวข้อนี้เป็นข้อมูลทั่วไป ไม่ใช่คำแนะนำทางกฎหมาย ช่องทางร้องเรียนและขั้นตอนของแต่ละหน่วยงานอาจเปลี่ยนแปลงได้ ควรตรวจสอบจากเว็บไซต์ทางการของหน่วยงานนั้นอีกครั้ง</p>
+
+<h2>เช็กลิสต์ตั้งค่ากรอง SMS ในมือถือพ่อแม่ (15 นาที)</h2>
+<p>ผู้สูงอายุเป็นกลุ่มที่ได้ประโยชน์จากตัวกรองมากที่สุด เพราะไม่ต้องจำวิธีสังเกต แค่ข้อความเสี่ยงไม่โผล่ในกล่องหลักก็ลดโอกาสพลาดไปมาก ลองทำตามลำดับนี้ตอนนั่งข้างท่าน และบอกท่านทุกขั้นว่ากำลังทำอะไร</p>
+<ol>
+<li><strong>ดูว่าเครื่องใช้แอปข้อความไหน</strong> iPhone ใช้แอปข้อความ Android ดูว่าเป็น Google Messages หรือ Samsung Messages</li>
+<li><strong>อัปเดตระบบและแอปข้อความ</strong> ตัวกรองรุ่นใหม่ทำงานได้ดีกว่า และบางเมนูมีเฉพาะเวอร์ชันล่าสุด</li>
+<li><strong>เปิดตัวกรองผู้ส่งที่ไม่รู้จักและตัวกรองสแปม</strong> ตามหัวข้อด้านบนของเครื่องนั้น</li>
+<li><strong>บันทึกผู้ติดต่อสำคัญ</strong> เช่น เบอร์ลูกหลาน คลินิก ร้านยา และผู้ส่งที่ท่านต้องได้รับจริง เพื่อไม่ให้ถูกแยกไปกล่องไม่รู้จัก</li>
+<li><strong>ทดลองกดรายงานหนึ่งครั้งให้ท่านดู</strong> ใช้ข้อความโฆษณาเก่าที่มีอยู่ในเครื่อง ให้ท่านลองทำเองอีกครั้ง</li>
+<li><strong>อธิบายกล่องที่ถูกกรอง</strong> บอกว่าข้อความในกล่องนั้นไม่ต้องเปิด ไม่ต้องตอบ และไม่ต้องย้ายออกมา ถ้าสงสัยให้แคปส่งให้ลูก</li>
+<li><strong>ตั้งกติกาในบ้าน</strong> ข้อความไหนมีลิงก์ ขอเงิน หรือขอรหัส ให้ส่งรูปมาในกลุ่มไลน์ครอบครัวก่อนทำอะไรทุกครั้ง</li>
+</ol>
+<p><strong>ประโยคสั้น ๆ ที่ใช้พูดกับพ่อแม่ได้:</strong> "ตอนนี้ลูกตั้งให้มือถือแยกข้อความแปลก ๆ ไปไว้อีกที่แล้วนะ ข้อความที่อยู่ในกล่องนั้นไม่ต้องเปิดเลย แต่ถ้ามีข้อความไหนหลุดมาในกล่องปกติแล้วมีลิงก์ให้กด หรือบอกว่าบัญชีมีปัญหา ให้แคปส่งลูกก่อน ไม่ต้องรีบ ไม่มีหน่วยงานไหนให้ทำเรื่องเงินผ่านลิงก์ใน SMS"</p>
+<p>ถ้าจะตั้งค่าความปลอดภัยด้านอื่นของเครื่องพ่อแม่ไปพร้อมกัน เช่น การติดตั้งแอปจากแหล่งที่ไม่รู้จัก บัญชีกู้คืน และแอปธนาคาร ดูขั้นตอนครบชุดได้ใน<a href="/blog/setup-parents-phone-safety">คู่มือตั้งค่ามือถือพ่อแม่ให้ปลอดภัย</a></p>
+
+<h2>ใช้ตัวกรอง SMS คู่กับการกรองสายโทรเข้า</h2>
+<p>กลโกงหลายแบบใช้ SMS เป็นจุดเริ่ม แล้วตามด้วยสายโทรเข้า เช่น ส่งข้อความว่าบัญชีมีปัญหาแล้วให้โทรกลับ หรือส่งข้อความนำก่อนที่ "เจ้าหน้าที่" จะโทรมา การกรองแค่ SMS จึงยังไม่ครบ ให้ตั้งค่าฝั่งสายโทรเข้าด้วย ตาม<a href="/blog/silent-unknown-callers-android-iphone">วิธีปิดเสียงสายไม่รู้จักบน Android และ iPhone</a> และถ้าต้องการคำเตือนจากเบอร์ที่คนไทยรายงาน สามารถติดตั้ง<a href="https://play.google.com/store/apps/details?id=com.jarvis.callblocker" target="_blank" rel="noopener noreferrer">แอป SpamInThai</a>ซึ่งขึ้นเตือนเมื่อเบอร์ที่โทรเข้ามีคนรายงานไว้</p>
+<p>สรุปง่าย ๆ คือ เปิดตัวกรองในเครื่องให้ครบ รายงานทุกข้อความแปลก ไม่ย้ายข้อความออกจากกล่องสแปมเพื่อกดลิงก์ และเมื่อมีข้อความหลุดเข้ามา ให้ถือว่าตัวกรองพลาดได้ ไม่ใช่หลักฐานว่าข้อความนั้นปลอดภัย</p>
+<aside class="app-cta"><img src="/assets/logo-180.webp" alt="แอป SpamInThai" width="96" height="96" loading="lazy"><div><h3>เตือนเบอร์มิจฉาชีพก่อนรับสาย</h3><p>แอป SpamInThai ใช้ฐานข้อมูลรายงานเดียวกับเว็บนี้ ขึ้นเตือนอัตโนมัติเมื่อเบอร์ที่โทรเข้ามีคนรายงาน ฟรี ไม่ต้องสมัคร</p><a class="play-btn" href="https://play.google.com/store/apps/details?id=com.jarvis.callblocker&amp;referrer=utm_source%3Dblog%26utm_medium%3Darticle%26utm_campaign%3Dfilter-scam-sms-android-iphone" target="_blank" rel="noopener noreferrer" data-download>ดาวน์โหลดบน Google Play</a></div></aside>
+<h2>คำถามที่พบบ่อย</h2>
+<details><summary>ตั้งค่ากรอง SMS แล้ว ยังมี SMS หลอกลวงหลุดเข้ามา เป็นเพราะอะไร</summary><p>ตัวกรองในเครื่องตัดสินจากผู้ส่ง เนื้อหา และรายงานของผู้ใช้คนอื่น ข้อความชุดใหม่ที่ยังไม่มีใครรายงาน ข้อความที่ใช้ชื่อผู้ส่งเลียนแบบหน่วยงาน หรือข้อความจากสถานีฐานปลอม อาจหลุดเข้ามาได้ ตัวกรองจึงช่วยลดจำนวน แต่ไม่แทนกฎ "ไม่กดลิงก์ใน SMS"</p></details><details><summary>เปิดกรองผู้ส่งที่ไม่รู้จักบน iPhone แล้ว จะพลาด OTP หรือข้อความจากขนส่งไหม</summary><p>ไม่ถึงกับหาย ข้อความยังเข้าเครื่อง แต่ถูกแยกไปอยู่ในรายการผู้ส่งที่ไม่รู้จัก และอาจไม่มีการแจ้งเตือน ถ้ารอรหัสหรือข้อความสำคัญ ให้เปิดดูในรายการนั้น หรือกด "ทำเครื่องหมายว่ารู้จัก" กับผู้ส่งที่ใช้ประจำ</p></details><details><summary>กดรายงานสแปมใน Google Messages แล้ว ข้อมูลอะไรถูกส่งออกไป</summary><p>ตามหน้าช่วยเหลือของ Google จะส่งเบอร์ผู้ส่งและข้อความล่าสุดจากผู้ส่งนั้นไม่เกิน 10 ข้อความ ไม่ส่งข้อความที่คุณตอบกลับ และไม่ผูกชื่อหรือเบอร์ของคุณกับรายงาน ผู้ส่งจะไม่รู้ว่าคุณรายงาน</p></details><details><summary>บล็อกผู้ส่งที่เป็นชื่อ เช่น ชื่อที่อ้างเป็นธนาคาร ได้ไหม</summary><p>บล็อกได้ในหลายแอป แต่ควรระวัง เพราะชื่อผู้ส่งเดียวกันอาจถูกใช้ทั้งข้อความจริงและข้อความปลอม การบล็อกอาจทำให้พลาดข้อความจริงจากหน่วยงานนั้น ทางที่ดีกว่าคือรายงานสแปม ลบข้อความ และเช็กเรื่องบัญชีผ่านแอปทางการแทน</p></details><details><summary>ควรติดตั้งแอปกรอง SMS เพิ่มไหม</summary><p>ทำได้ถ้าจำเป็น แต่ให้เลือกแอปจากร้านค้าทางการ อ่านสิทธิ์ที่ขอให้ดี และระวังแอปที่ขอสิทธิ์อ่านข้อความทั้งหมดหรือสิทธิ์การช่วยเหลือพิเศษโดยไม่จำเป็น เพราะ SMS มีทั้ง OTP และข้อความแจ้งเงินเข้าออก</p></details>
+<p style="margin-top:24px">อ่านต่อ: <a href="/blog/fake-bank-sms">SMS ปลอมจากธนาคาร วิธีสังเกต</a> · <a href="/blog/sms-blaster-fake-base-station">สถานีฐานปลอม SMS Blaster</a> · <a href="/blog/setup-parents-phone-safety">ตั้งค่ามือถือพ่อแม่ให้ปลอดภัย</a></p>
+<div class="share-bar" data-url="https://spaminthai.com/blog/filter-scam-sms-android-iphone" data-title="วิธีกรอง SMS หลอกลวงและ SMS ขยะ บน Android และ iPhone ทีละขั้นตอน"><span>แชร์บทความนี้:</span><a class="s-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fspaminthai.com%2Fblog%2Ffilter-scam-sms-android-iphone%3Futm_source%3Dline%26utm_medium%3Dshare%26utm_campaign%3Dblog" target="_blank" rel="noopener noreferrer">LINE</a><a class="s-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fspaminthai.com%2Fblog%2Ffilter-scam-sms-android-iphone%3Futm_source%3Dfacebook%26utm_medium%3Dshare%26utm_campaign%3Dblog" target="_blank" rel="noopener noreferrer">Facebook</a><a class="s-x" href="https://x.com/intent/post?url=https%3A%2F%2Fspaminthai.com%2Fblog%2Ffilter-scam-sms-android-iphone&amp;text=%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%A3%E0%B8%AD%E0%B8%87%20SMS%20%E0%B8%AB%E0%B8%A5%E0%B8%AD%E0%B8%81%E0%B8%A5%E0%B8%A7%E0%B8%87%E0%B9%81%E0%B8%A5%E0%B8%B0%20SMS%20%E0%B8%82%E0%B8%A2%E0%B8%B0%20%E0%B8%9A%E0%B8%99%20Android%20%E0%B9%81%E0%B8%A5%E0%B8%B0%20iPhone%20%E0%B8%97%E0%B8%B5%E0%B8%A5%E0%B8%B0%E0%B8%82%E0%B8%B1%E0%B9%89%E0%B8%99%E0%B8%95%E0%B8%AD%E0%B8%99" target="_blank" rel="noopener noreferrer">X</a><button type="button" class="s-copy">คัดลอกลิงก์</button><button type="button" class="s-native" hidden>แชร์…</button></div>
+<p class="editor-credit" data-editor="1" style="margin-top:20px;font-size:.9rem;color:#64748b">บรรณาธิการ: <a href="/about#editor">WOE</a> (นามปากกา) · SpamInThai · <a href="/editorial-policy">นโยบายการตรวจสอบข้อมูล</a></p>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <p class="site-footer__title">SpamInThai — หยุดสแปมในไทยร่วมกัน</p>
+      <p class="site-footer__desc">ฐานข้อมูลเบอร์ร้องเรียน คัดกรองภัยสังคมออนไลน์ ด้วยพลังประชาชน</p>
+      <p class="site-footer__copy">© 2026 spaminthai · Web <span id="siteVer">v1.2.0</span> · App <span id="appVer">v3.1.8</span></p>
+    </div>
+    <nav class="site-footer__links" aria-label="ลิงก์">
+      <a href="/check">เช็คเบอร์โทร</a>
+      <a href="/thailand">เช็คเบอร์ 77 จังหวัด</a>
+      <a href="/report">แจ้งเบาะแส</a>
+      <a href="https://play.google.com/store/apps/details?id=com.jarvis.callblocker" target="_blank" rel="noopener noreferrer">ดาวน์โหลดแอป</a>
+      <a href="/news">ข่าวสาร</a>
+      <a href="/blog">บทความ</a>
+      <a href="https://t.me/spaminthaich" target="_blank" rel="noopener noreferrer">Telegram เตือนภัย</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/about">เกี่ยวกับเรา</a>
+      <a href="/editorial-policy">นโยบายการตรวจสอบข้อมูล</a>
+      <a href="/contact">ติดต่อเรา</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/site.js"></script>
+<script src="/assets/blog-share.js" defer></script>
+</body>
+</html>
