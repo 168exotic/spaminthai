@@ -2,6 +2,30 @@
 // Re-run after adding news:  node scripts/build-news-index.mjs
 export const NEWS = [
   {
+    "slug": "2026-12-09-chonburi-tourism-federation-hotel-email-hack-fake-page-ai-voice-warning",
+    "title": "สมาพันธ์ท่องเที่ยวชลบุรีเตือน 3 ภัยไซเบอร์ช่วงไฮซีซั่น แฮกอีเมลโรงแรมเรียกเงินจองห้อง เพจปลอมขายห้องถูก และ AI เลียนเสียง",
+    "date": "2026-12-09",
+    "provinces": [
+      "chonburi"
+    ]
+  },
+  {
+    "slug": "2026-12-09-police-region5-chiangmai-fake-police-call-center-hotel-confinement-student-rescued",
+    "title": "ตำรวจเชียงใหม่ช่วย 2 หญิงสาวพ้นแก๊งคอลเซ็นเตอร์อ้างเป็นตำรวจ รายหนึ่งถูกสั่งกักตัวในโรงแรม ทั้งคู่ยังไม่ได้โอนเงิน",
+    "date": "2026-12-09",
+    "provinces": [
+      "chiang-mai"
+    ]
+  },
+  {
+    "slug": "2026-12-09-victims-group-id-card-face-scan-500-baht-phone-hire-purchase-debt-50m",
+    "title": "ผู้เสียหายร้องถูกชวนสแกนหน้า-เสียบบัตรประชาชนแลกเงินราว 500 บาท ก่อนพบหนี้ผ่อนมือถือที่ไม่ได้ซื้อ ผู้ให้สินเชื่อระบุเสียหายกว่า 50 ล้าน",
+    "date": "2026-12-09",
+    "provinces": [
+      "bangkok"
+    ]
+  },
+  {
     "slug": "2026-12-08-acsc-weekly-29-nov-5-dec-6261-cases-300m-impersonation-103m",
     "title": "ACSC เผยสัปดาห์ 29 พ.ย.–5 ธ.ค. 2569 คดีโกงออนไลน์ 6,261 คดี เสียหายกว่า 300 ล้าน คดีแอบอ้างบุคคลอื่น-เจ้าหน้าที่รัฐเสียหายสูงสุดกว่า 103 ล้าน",
     "date": "2026-12-08",
