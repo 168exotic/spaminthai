@@ -181,6 +181,9 @@ const BLOG_SLUGS = [
 ];
 
 const NEWS_SLUGS = [
+  '2026-12-09-police-region5-chiangmai-fake-police-call-center-hotel-confinement-student-rescued',
+  '2026-12-09-victims-group-id-card-face-scan-500-baht-phone-hire-purchase-debt-50m',
+  '2026-12-09-chonburi-tourism-federation-hotel-email-hack-fake-page-ai-voice-warning',
   '2026-12-08-acsc-weekly-29-nov-5-dec-6261-cases-300m-impersonation-103m',
   '2026-12-07-cyber-police-udonthani-vietnamese-sextortion-video-call-6-suspects-5m-per-month',
   '2026-12-07-metro-police-huaikhwang-chinese-suspect-chonburi-warrant-gold-app-1-4m',
