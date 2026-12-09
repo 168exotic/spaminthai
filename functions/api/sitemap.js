@@ -409,6 +409,7 @@ export async function buildSitemapXml(env) {
     lines.push(urlEntry(`/prefix/${p}`, { priority: '0.8', changefreq: 'daily', lastmod }));
   }
 
+  if (INDEX_TEMPLATE_PAGES) lines.push(urlEntry('/weekly', { priority: '0.85', changefreq: 'daily', lastmod }));
   lines.push(urlEntry('/monthly', { priority: '0.85', changefreq: 'weekly', lastmod }));
   for (const ym of INDEX_TEMPLATE_PAGES ? listMonths() : []) {
     lines.push(urlEntry(`/monthly/${ym}`, { priority: '0.8', changefreq: 'weekly', lastmod }));
