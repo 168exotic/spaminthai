@@ -1,0 +1,65 @@
+name: Import reported numbers into SPAM_KV
+
+# Adds the numbers in data/imports/pending/*.json to the live report database
+# (KV spaminthai-spam-db, the one /api/lookup and the Android app read).
+# Each number gets +1 report in its category; existing reports are kept.
+# A file is imported once only (marker key import:done:<file name>), so re-runs are safe.
+# Runs after a PR that adds an import file is merged to main.
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'data/imports/pending/**'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only print what would be written'
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: import-numbers
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      - name: Import numbers
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || '2fa3f2f325707bab89ef1c7452d3adb8' }}
+          KV_NAMESPACE_ID: d1417790ca5841bebf80cbc25443e070
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(data/imports/pending/*.json)
+          if [ ${#files[@]} -eq 0 ]; then echo "No import files."; exit 0; fi
+          node scripts/import-reported-numbers.mjs $DRY_RUN "${files[@]}"
+
+      - name: Check one number on the live API
+        if: ${{ !inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          num=$(python3 -c "import json,glob; f=sorted(glob.glob('data/imports/pending/*.json'))[-1]; print(json.load(open(f))['entries'][0]['number'])")
+          # KV reads can take up to a minute to show everywhere
+          for i in 1 2 3 4 5 6; do
+            if curl -fsS "https://spaminthai.com/api/lookup?number=$num" | python3 -c "import json,sys; d=json.load(sys.stdin); sys.exit(0 if d.get('found') else 1)"; then
+              echo "OK: $num is found on spaminthai.com"; exit 0
+            fi
+            sleep 15
+          done
+          echo "::warning::$num not found on spaminthai.com yet (KV can take a minute to update)"

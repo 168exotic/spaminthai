@@ -24,13 +24,19 @@ document.getElementById('disputeBtn').addEventListener('click', (e) => {
 
 async function doCheck(){
   const num = clean(input.value);
-  if(!SpamPhone.isValidThaiPhone(num)){ input.focus(); return; }
+  const shortCode = isShortCode(num);
+  if(!SpamPhone.isValidThaiPhone(num) && !shortCode){ input.focus(); return; }
   currentNum = num;
   const tipLink = document.getElementById('reportTipLink');
   if (tipLink) tipLink.href = '/report?phone=' + encodeURIComponent(num);
   btn.disabled = true; btn.textContent = 'กำลังเช็ค…';
   try{
     const r = await fetch('/api/lookup?number='+num);
+    if(shortCode && r.status === 400){
+      // เบอร์สั้นที่ไม่อยู่ในรายชื่อเบอร์ทางการ: ระบบไม่มีข้อมูล ไม่ใช่ระบบล่ม
+      render(num, SHORT_CODE_UNKNOWN);
+      return;
+    }
     if(!r.ok) throw new Error('HTTP '+r.status);
     const data = await r.json();
     if(!data || typeof data !== 'object' || data.ok === false) throw new Error('bad response');
@@ -63,7 +69,15 @@ const CATS = {scam:'มิจฉาชีพ/หลอกโอนเงิน',
 
 // Map the server verdict to a CSS class + icon. Falls back to a local
 // computation when the API response predates server-side scoring.
-const VMAP = {danger:{cls:'danger',icon:'🚨'}, caution:{cls:'warn',icon:'⚠️'}, safe:{cls:'safe',icon:'✅'}, unknown:{cls:'safe',icon:'🔍'}};
+const VMAP = {danger:{cls:'danger',icon:'🚨'}, caution:{cls:'warn',icon:'⚠️'}, safe:{cls:'safe',icon:'✅'}, unknown:{cls:'safe',icon:'🔍'}, official:{cls:'safe',icon:'🏛️'}};
+// ไอคอนเบอร์ทางการตามประเภท (server ส่ง kind: gov | bank | delivery)
+const OFFICIAL_ICON = {gov:'🏛️', bank:'🏦', delivery:'📦'};
+
+// เบอร์สั้น 3–4 หลักที่ขึ้นต้นด้วย 1 เช่น 1333 หรือ 191 ส่งไปให้ระบบเช็คว่าเป็นเบอร์ทางการไหม
+function isShortCode(num){ return /^1\d{2,3}$/.test(num); }
+const SHORT_CODE_UNKNOWN = {ok:true, found:false, reports:0, verdict:'unknown',
+  label:'ยังไม่มีข้อมูลเบอร์สั้นนี้',
+  advice:'เบอร์นี้ไม่อยู่ในรายชื่อเบอร์ทางการของเรา ถ้ามีคนโทรมาขอข้อมูลส่วนตัวหรือให้โอนเงิน ให้วางสาย'};
 
 function render(num, d){
   const n = d.reports || 0;
@@ -79,7 +93,7 @@ function render(num, d){
   const v = VMAP[verdict] || VMAP.unknown;
 
   box.className = 'result show ' + v.cls;
-  document.getElementById('rIcon').textContent = v.icon;
+  document.getElementById('rIcon').textContent = verdict === 'official' ? (OFFICIAL_ICON[d.kind] || v.icon) : v.icon;
   document.getElementById('rTitle').textContent = title;
   document.getElementById('rNum').textContent = fmt(num) + ' — ' + sub;
 

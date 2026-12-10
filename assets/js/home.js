@@ -46,6 +46,12 @@ async function doCheck(ev){
   btn.disabled=true;btn.innerHTML='<svg class="animate-spin w-5 h-5" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-opacity=".25" stroke-width="4"></circle><path fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg><span>กำลังตรวจ...</span>';
   try{
     const r=await fetch(API_BASE+'/api/lookup?number='+encodeURIComponent(num));
+    if(!num.startsWith('0')&&r.status===400){
+      // เบอร์สั้นที่ไม่อยู่ในรายชื่อเบอร์ทางการ: ระบบไม่มีข้อมูล ไม่ใช่ระบบล่ม
+      render(num,{ok:true,found:false,reports:0,verdict:'unknown',label:'ยังไม่มีข้อมูลเบอร์สั้นนี้',
+        advice:'เบอร์นี้ไม่อยู่ในรายชื่อเบอร์ทางการของเรา ถ้ามีคนโทรมาขอข้อมูลส่วนตัวหรือให้โอนเงิน ให้วางสาย'});
+      return false;
+    }
     if(!r.ok) throw new Error('HTTP '+r.status);
     const d=await r.json();
     if(!d||typeof d!=='object'||d.ok===false) throw new Error('bad response');
@@ -87,11 +93,13 @@ function render(num,d){
     danger:{cls:'bg-red-50 border-red-200 text-red-800',icon:'🚨'},
     caution:{cls:'bg-amber-50 border-amber-200 text-amber-800',icon:'⚠️'},
     safe:{cls:'bg-green-50 border-green-200 text-green-800',icon:'✅'},
-    unknown:{cls:'bg-slate-50 border-slate-200 text-slate-800',icon:'🔍'}
+    unknown:{cls:'bg-slate-50 border-slate-200 text-slate-800',icon:'🔍'},
+    official:{cls:'bg-green-50 border-green-200 text-green-800',icon:'🏛️'}
   };
+  const officialIcon={gov:'🏛️',bank:'🏦',delivery:'📦'};
   const v=map[verdict]||map.unknown;
   box.className='mt-6 p-5 rounded-2xl border '+v.cls;
-  document.getElementById('rIcon').textContent=v.icon;
+  document.getElementById('rIcon').textContent=verdict==='official'?(officialIcon[d.kind]||v.icon):v.icon;
   document.getElementById('rTitle').textContent=fmt(num)+' — '+title;
   document.getElementById('rSub').textContent=sub;
   const hasScore=typeof d.score==='number'&&n>0;

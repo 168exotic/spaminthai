@@ -1,0 +1,20 @@
+{
+  "source": "Public scam warnings (news and public Facebook warning posts), checked 2026-12-11. No names or personal data kept.",
+  "collected": "2026-12-11",
+  "entries": [
+    { "number": "0816024380", "category": "scam" },
+    { "number": "0814531535", "category": "scam" },
+    { "number": "0628737188", "category": "scam" },
+    { "number": "0628829713", "category": "scam" },
+    { "number": "0949135858", "category": "scam" },
+    { "number": "0628387863", "category": "scam" },
+    { "number": "0823329316", "category": "scam" },
+    { "number": "0967413855", "category": "scam" },
+    { "number": "0986709453", "category": "scam" },
+    { "number": "0838174587", "category": "scam" },
+    { "number": "0967946414", "category": "scam" },
+    { "number": "0946193241", "category": "scam" },
+    { "number": "0828103575", "category": "scam" },
+    { "number": "024229610", "category": "callcenter" }
+  ]
+}
