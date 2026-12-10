@@ -2,6 +2,33 @@
 // Re-run after adding news:  node scripts/build-news-index.mjs
 export const NEWS = [
   {
+    "slug": "2026-12-10-cib-tcsd-fake-online-shop-line-group-12-suspects-laundering-100m",
+    "title": "ปอท. จับ 12 ผู้ต้องหาคดีกลุ่มไลน์ที่อ้างเป็นตลาดซื้อขายออนไลน์ หลอกคนขายเสื้อผ้ามือสองเปิดร้านออนไลน์ ตำรวจระบุฟอกเงินกว่า 100 ล้าน",
+    "date": "2026-12-10",
+    "provinces": [
+      "bangkok",
+      "nonthaburi",
+      "sa-kaeo"
+    ]
+  },
+  {
+    "slug": "2026-12-10-cib-tcsd-vietnamese-couple-gold-laundering-fake-ranong-police-student-hotel-2-48m",
+    "title": "ปอท. จับ 3 ผู้ต้องหา ตำรวจระบุรับจ้างซื้อทองฟอกเงินให้แก๊งอ้างเป็นตำรวจ หลอกนักศึกษาเก็บตัวในโรงแรม สูญ 2.48 ล้าน",
+    "date": "2026-12-10",
+    "provinces": [
+      "nonthaburi",
+      "pathum-thani"
+    ]
+  },
+  {
+    "slug": "2026-12-10-police-region1-sainoi-fake-lottery-first-prize-woman-78-497k-3-suspects",
+    "title": "สืบ ภ.1 จับ 3 ผู้ต้องหาคดีอ้างถูกหวยรางวัลที่ 1 ชวนหญิงวัย 78 ร่วมซื้อสลาก สูญ 497,000 บาท",
+    "date": "2026-12-10",
+    "provinces": [
+      "nonthaburi"
+    ]
+  },
+  {
     "slug": "2026-12-09-chonburi-tourism-federation-hotel-email-hack-fake-page-ai-voice-warning",
     "title": "สมาพันธ์ท่องเที่ยวชลบุรีเตือน 3 ภัยไซเบอร์ช่วงไฮซีซั่น แฮกอีเมลโรงแรมเรียกเงินจองห้อง เพจปลอมขายห้องถูก และ AI เลียนเสียง",
     "date": "2026-12-09",
