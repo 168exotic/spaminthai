@@ -184,6 +184,9 @@ const BLOG_SLUGS = [
 ];
 
 const NEWS_SLUGS = [
+  '2026-12-10-cib-tcsd-vietnamese-couple-gold-laundering-fake-ranong-police-student-hotel-2-48m',
+  '2026-12-10-cib-tcsd-fake-online-shop-line-group-12-suspects-laundering-100m',
+  '2026-12-10-police-region1-sainoi-fake-lottery-first-prize-woman-78-497k-3-suspects',
   '2026-12-09-police-region5-chiangmai-fake-police-call-center-hotel-confinement-student-rescued',
   '2026-12-09-victims-group-id-card-face-scan-500-baht-phone-hire-purchase-debt-50m',
   '2026-12-09-chonburi-tourism-federation-hotel-email-hack-fake-page-ai-voice-warning',
