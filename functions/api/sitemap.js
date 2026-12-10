@@ -38,6 +38,9 @@ const THIN_NOINDEX = new Set([
 ]);
 
 const BLOG_SLUGS = [
+  'fake-elderly-allowance-pension-call',
+  'share-bank-account-promptpay-number-safe',
+  'fake-meta-page-violation-notice-phishing',
   'credit-card-limit-increase-offer-call-scam',
   'online-handyman-cleaner-deposit-scam',
   'filter-scam-sms-android-iphone',
