@@ -2,6 +2,7 @@
 // Binding: SPAM_KV -> KV namespace (wrangler.jsonc)
 
 import { assess } from './risk-assess.js';
+import { officialAdvice, officialKind, officialName } from './_official.js';
 import { identifyNumberNetwork, isValidThaiPhone, normalizeThaiNumber } from './carrier.js';
 import { lookupSignalRisk, thaiLocalToE164 } from './signals.js';
 import {
@@ -53,6 +54,31 @@ export async function onRequestGet({ request, env }) {
   if (q.length > 200) return json({ ok: false, error: 'query_too_long' }, 400, request);
 
   let type = url.searchParams.get('type') || 'auto';
+
+  // เบอร์ทางการ (หน่วยงานรัฐ ธนาคาร ขนส่ง) ตอบก่อนดูรายงาน รวมเบอร์สั้นอย่าง 1333 ที่ไม่ผ่าน isValidThaiPhone
+  if (type === 'auto' || type === 'phone') {
+    const compact = q.replace(/[\s\-()]/g, '');
+    if (/^\+?\d{3,12}$/.test(compact)) {
+      // +66 2 xxx xxxx (เบอร์บ้าน) ยาว 10 หลักหลังตัด + ซึ่ง normalizeThaiNumber ไม่แปลง
+      const digits = normalizePhone(compact.replace(/^\+66/, '0'));
+      const name = officialName(digits);
+      if (name) {
+        return json({
+          ok: true,
+          found: true,
+          official: true,
+          query: digits,
+          type: 'phone',
+          verdict: 'official',
+          kind: officialKind(digits),
+          label: name,
+          advice: officialAdvice(digits),
+          reports: 0,
+        }, 200, request, { 'Cache-Control': 'public, max-age=300' });
+      }
+    }
+  }
+
   if (type === 'auto') type = detectType(q);
 
   const value = type === 'phone' ? normalizePhone(q) : q.toLowerCase().replace(/^@/, type === 'line' ? '@' : '');
