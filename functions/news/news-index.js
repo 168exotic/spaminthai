@@ -2,6 +2,14 @@
 // Re-run after adding news:  node scripts/build-news-index.mjs
 export const NEWS = [
   {
+    "slug": "2026-12-11-cyber-police-maesot-mule-network-8-arrests-42-openers-235-accounts",
+    "title": "ตร.ไซเบอร์ขยายผลเครือข่ายบัญชีม้าแม่สอด จับเพิ่ม 8 ผู้ต้องหา พบคนรับจ้างเปิดบัญชี 42 คน รวม 235 บัญชี ส่งต่อแก๊งสแกมเมอร์-เว็บพนันชายแดน",
+    "date": "2026-12-11",
+    "provinces": [
+      "tak"
+    ]
+  },
+  {
     "slug": "2026-12-10-cib-tcsd-fake-online-shop-line-group-12-suspects-laundering-100m",
     "title": "ปอท. จับ 12 ผู้ต้องหาคดีกลุ่มไลน์ที่อ้างเป็นตลาดซื้อขายออนไลน์ หลอกคนขายเสื้อผ้ามือสองเปิดร้านออนไลน์ ตำรวจระบุฟอกเงินกว่า 100 ล้าน",
     "date": "2026-12-10",
