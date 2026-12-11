@@ -38,6 +38,9 @@ const THIN_NOINDEX = new Set([
 ]);
 
 const BLOG_SLUGS = [
+  'stranger-borrow-phone-risk',
+  'browser-notification-spam-virus-alert',
+  'android-accessibility-permission-check',
   'fake-elderly-allowance-pension-call',
   'share-bank-account-promptpay-number-safe',
   'fake-meta-page-violation-notice-phishing',
