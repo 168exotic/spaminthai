@@ -38,6 +38,9 @@ const THIN_NOINDEX = new Set([
 ]);
 
 const BLOG_SLUGS = [
+  'atm-safety-skimmer-cardless-withdrawal',
+  'kids-phone-parental-controls-purchases',
+  'stranger-read-numbers-voice-face-harvest',
   'stranger-borrow-phone-risk',
   'browser-notification-spam-virus-alert',
   'android-accessibility-permission-check',
