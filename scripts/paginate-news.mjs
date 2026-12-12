@@ -93,7 +93,10 @@ function replaceMain(html, cardsHtml, navHtml) {
   const subEnd = html.indexOf('</p>', html.indexOf('<p class="sub">'));
   const mainEnd = html.indexOf('</main>');
   if (subEnd < 0 || mainEnd < 0) throw new Error('news page template: <p class="sub"> or </main> not found');
-  return html.slice(0, subEnd + 4) + '\n\n' + cardsHtml + '\n' + navHtml + html.slice(mainEnd);
+  // Keep the FAQ section that sits after the cards (news-1 only); FAQPage schema in <head> needs it on the page.
+  const faqStart = html.indexOf('<section class="news-faq"', subEnd);
+  const tail = faqStart > subEnd && faqStart < mainEnd ? '  ' + html.slice(faqStart, mainEnd).trim() + '\n' : '';
+  return html.slice(0, subEnd + 4) + '\n\n' + cardsHtml + '\n' + navHtml + tail + html.slice(mainEnd);
 }
 
 function main() {
