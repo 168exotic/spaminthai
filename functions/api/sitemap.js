@@ -190,6 +190,8 @@ const BLOG_SLUGS = [
 ];
 
 const NEWS_SLUGS = [
+  '2026-12-12-cib-commando-chatuchak-monk-mule-account-3-warrants-694k',
+  '2026-12-12-cib-pakkret-romance-charity-investment-scam-cash-withdrawer-7-45m',
   '2026-12-11-cyber-police-maesot-mule-network-8-arrests-42-openers-235-accounts',
   '2026-12-10-cib-tcsd-vietnamese-couple-gold-laundering-fake-ranong-police-student-hotel-2-48m',
   '2026-12-10-cib-tcsd-fake-online-shop-line-group-12-suspects-laundering-100m',
