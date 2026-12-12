@@ -96,7 +96,7 @@ function render(num,d){
     unknown:{cls:'bg-slate-50 border-slate-200 text-slate-800',icon:'🔍'},
     official:{cls:'bg-green-50 border-green-200 text-green-800',icon:'🏛️'}
   };
-  const officialIcon={gov:'🏛️',bank:'🏦',delivery:'📦'};
+  const officialIcon={gov:'🏛️',bank:'🏦',delivery:'📦',telco:'📱',company:'🏢'};
   const v=map[verdict]||map.unknown;
   box.className='mt-6 p-5 rounded-2xl border '+v.cls;
   document.getElementById('rIcon').textContent=verdict==='official'?(officialIcon[d.kind]||v.icon):v.icon;
@@ -115,7 +115,9 @@ function render(num,d){
     (hasScore?'<div class="px-3 py-2 bg-white/60 rounded-lg border border-current/20"><b>'+d.score+'</b><small>/100 ความเสี่ยง</small></div>':'')+
     '<div class="px-3 py-2 bg-white/60 rounded-lg border border-current/20"><b>'+n+'</b> <small>รายงาน</small></div>'+
     (d.lastReport?'<div class="px-3 py-2 bg-white/60 rounded-lg border border-current/20"><small>รายงานล่าสุด: '+new Date(d.lastReport).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'})+'</small></div>':'');
-  document.getElementById('rReport').classList.remove('hidden');
+  // เบอร์ทางการไม่มีรายงาน จึงซ่อนปุ่มรายงานและตัวเลขรายงาน
+  document.getElementById('rReport').classList.toggle('hidden',verdict==='official');
+  document.getElementById('rStats').style.display=verdict==='official'?'none':'';
 
   const shareBox = document.getElementById('shareBox');
   if (shareBox && window.SpamShare && (n > 0 || verdict === 'danger' || verdict === 'caution')) {

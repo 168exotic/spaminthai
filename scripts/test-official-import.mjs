@@ -1,7 +1,7 @@
 // Unit tests for official numbers in /api/lookup and for the number import script.
 // Run with: npm test
 import { onRequestGet as lookup } from '../functions/api/lookup.js';
-import { OFFICIAL_NUMBERS, officialKind } from '../functions/api/_official.js';
+import { OFFICIAL_NUMBERS, officialKind, officialAdvice } from '../functions/api/_official.js';
 import { doneKey, mergeReport, parseImportFile, planFile } from './import-reported-numbers.mjs';
 
 let passed = 0, failed = 0;
@@ -52,8 +52,16 @@ async function ask(q, kv = new MockKV()) {
   const normal = await ask('0838174587');
   check('ordinary number is not official', normal.status === 200 && normal.body.verdict !== 'official' && normal.body.found === false, JSON.stringify(normal.body));
 
-  check('17 bank and courier numbers are listed',
-    Object.keys(OFFICIAL_NUMBERS).filter((n) => officialKind(n) !== 'gov').length === 17);
+  const kinds = {};
+  for (const n of Object.keys(OFFICIAL_NUMBERS)) kinds[officialKind(n)] = (kinds[officialKind(n)] || 0) + 1;
+  check('official numbers per kind', JSON.stringify(kinds) === JSON.stringify({ gov: 17, bank: 10, delivery: 10, telco: 2, company: 1 }), JSON.stringify(kinds));
+
+  const telco = await ask('1888');
+  check('NT 1888 is official telco with spoof warning', telco.body.verdict === 'official' && telco.body.kind === 'telco' && telco.body.advice.includes('ปลอมเบอร์โชว์'), JSON.stringify(telco.body));
+  const dol = await ask('02-141-5555');
+  check('Department of Lands call center is official gov', dol.body.verdict === 'official' && dol.body.kind === 'gov', JSON.stringify(dol.body));
+  check('every kind warns about spoofed caller ID',
+    ['1441', '1333', '1545', '1888', '025587500'].every((n) => officialAdvice(n).includes('ปลอมเบอร์โชว์')));
 }
 
 // --- import script ------------------------------------------------------------
