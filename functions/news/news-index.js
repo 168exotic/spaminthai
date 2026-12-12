@@ -2,6 +2,23 @@
 // Re-run after adding news:  node scripts/build-news-index.mjs
 export const NEWS = [
   {
+    "slug": "2026-12-12-cib-commando-chatuchak-monk-mule-account-3-warrants-694k",
+    "title": "คอมมานโด บก.ปพ. จับผู้ต้องหาชาย 40 ปีที่บวชเป็นพระ ย่านจตุจักร ตามหมายจับ 3 คดีบัญชีรับโอนเงินจากหลอกงาน-เงินกู้-อ้างกรมบัญชีกลาง รวมความเสียหายราว 6.9 แสนบาท",
+    "date": "2026-12-12",
+    "provinces": [
+      "bangkok"
+    ]
+  },
+  {
+    "slug": "2026-12-12-cib-pakkret-romance-charity-investment-scam-cash-withdrawer-7-45m",
+    "title": "บก.ปพ. จับผู้ต้องหาหญิง 39 ปีที่ปากเกร็ด ตามหมายจับคดีหลอกรักชวน \"ลงทุนการกุศล\" ผ่านแอปวิดีโอสั้น ผู้เสียหายโอน 7.45 ล้านบาท",
+    "date": "2026-12-12",
+    "provinces": [
+      "bangkok",
+      "nonthaburi"
+    ]
+  },
+  {
     "slug": "2026-12-11-cyber-police-maesot-mule-network-8-arrests-42-openers-235-accounts",
     "title": "ตร.ไซเบอร์ขยายผลเครือข่ายบัญชีม้าแม่สอด จับเพิ่ม 8 ผู้ต้องหา พบคนรับจ้างเปิดบัญชี 42 คน รวม 235 บัญชี ส่งต่อแก๊งสแกมเมอร์-เว็บพนันชายแดน",
     "date": "2026-12-11",
