@@ -2,6 +2,14 @@
 // Re-run after adding news:  node scripts/build-news-index.mjs
 export const NEWS = [
   {
+    "slug": "2026-12-13-police-warn-tomorrowland-thailand-ticket-resale-scam-pattaya",
+    "title": "ตร. เตือนมิจฉาชีพหลอกขายบัตรงาน Tomorrowland Thailand 2026 ที่พัทยา ผู้เสียหายจำนวนมากโอนเงินแล้วไม่ได้บัตร",
+    "date": "2026-12-13",
+    "provinces": [
+      "chonburi"
+    ]
+  },
+  {
     "slug": "2026-12-12-cib-commando-chatuchak-monk-mule-account-3-warrants-694k",
     "title": "คอมมานโด บก.ปพ. จับผู้ต้องหาชาย 40 ปีที่บวชเป็นพระ ย่านจตุจักร ตามหมายจับ 3 คดีบัญชีรับโอนเงินจากหลอกงาน-เงินกู้-อ้างกรมบัญชีกลาง รวมความเสียหายราว 6.9 แสนบาท",
     "date": "2026-12-12",
