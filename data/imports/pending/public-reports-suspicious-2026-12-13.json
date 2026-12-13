@@ -1,0 +1,374 @@
+{
+  "source": "Public suspicious-number reports (single forum reports and older public list articles), checked 2026-12-13. Lower evidence: each number gets one report, so the site shows it as 'suspicious', not 'dangerous'. No names or personal data kept.",
+  "collected": "2026-12-13",
+  "entries": [
+    {
+      "number": "0800031911",
+      "category": "scam"
+    },
+    {
+      "number": "0801202687",
+      "category": "scam"
+    },
+    {
+      "number": "0802550082",
+      "category": "scam"
+    },
+    {
+      "number": "0829930738",
+      "category": "scam"
+    },
+    {
+      "number": "0829931072",
+      "category": "scam"
+    },
+    {
+      "number": "0829930515",
+      "category": "scam"
+    },
+    {
+      "number": "0829930865",
+      "category": "scam"
+    },
+    {
+      "number": "0829930906",
+      "category": "scam"
+    },
+    {
+      "number": "0829931058",
+      "category": "scam"
+    },
+    {
+      "number": "0847876012",
+      "category": "scam"
+    },
+    {
+      "number": "0949513183",
+      "category": "scam"
+    },
+    {
+      "number": "0600031905",
+      "category": "scam"
+    },
+    {
+      "number": "0600031906",
+      "category": "scam"
+    },
+    {
+      "number": "0600031907",
+      "category": "scam"
+    },
+    {
+      "number": "0600031908",
+      "category": "scam"
+    },
+    {
+      "number": "0600031909",
+      "category": "scam"
+    },
+    {
+      "number": "0600031912",
+      "category": "scam"
+    },
+    {
+      "number": "0600031914",
+      "category": "scam"
+    },
+    {
+      "number": "0600565726",
+      "category": "scam"
+    },
+    {
+      "number": "0600031910",
+      "category": "scam"
+    },
+    {
+      "number": "0623367833",
+      "category": "scam"
+    },
+    {
+      "number": "0625409399",
+      "category": "scam"
+    },
+    {
+      "number": "0623076192",
+      "category": "scam"
+    },
+    {
+      "number": "0639053195",
+      "category": "scam"
+    },
+    {
+      "number": "0630046993",
+      "category": "scam"
+    },
+    {
+      "number": "0639053190",
+      "category": "scam"
+    },
+    {
+      "number": "0632142161",
+      "category": "scam"
+    },
+    {
+      "number": "0639053193",
+      "category": "scam"
+    },
+    {
+      "number": "0639053194",
+      "category": "scam"
+    },
+    {
+      "number": "0632725490",
+      "category": "scam"
+    },
+    {
+      "number": "0648398198",
+      "category": "scam"
+    },
+    {
+      "number": "0648395287",
+      "category": "scam"
+    },
+    {
+      "number": "0653107196",
+      "category": "scam"
+    },
+    {
+      "number": "0652818092",
+      "category": "scam"
+    },
+    {
+      "number": "0935097725",
+      "category": "scam"
+    },
+    {
+      "number": "0935073541",
+      "category": "scam"
+    },
+    {
+      "number": "0930792746",
+      "category": "scam"
+    },
+    {
+      "number": "0935724217",
+      "category": "scam"
+    },
+    {
+      "number": "0930758402",
+      "category": "scam"
+    },
+    {
+      "number": "0932304332",
+      "category": "scam"
+    },
+    {
+      "number": "0933455805",
+      "category": "scam"
+    },
+    {
+      "number": "0980043040",
+      "category": "scam"
+    },
+    {
+      "number": "0989608588",
+      "category": "scam"
+    },
+    {
+      "number": "0639053192",
+      "category": "scam"
+    },
+    {
+      "number": "0639053196",
+      "category": "scam"
+    },
+    {
+      "number": "0824686368",
+      "category": "scam"
+    },
+    {
+      "number": "0639053191",
+      "category": "scam"
+    },
+    {
+      "number": "0648398259",
+      "category": "scam"
+    },
+    {
+      "number": "0993845413",
+      "category": "scam"
+    },
+    {
+      "number": "0993421698",
+      "category": "scam"
+    },
+    {
+      "number": "0951060309",
+      "category": "scam"
+    },
+    {
+      "number": "0942765281",
+      "category": "scam"
+    },
+    {
+      "number": "0814053844",
+      "category": "scam"
+    },
+    {
+      "number": "0625281959",
+      "category": "scam"
+    },
+    {
+      "number": "0600031959",
+      "category": "scam"
+    },
+    {
+      "number": "0611415920",
+      "category": "scam"
+    },
+    {
+      "number": "0994962124",
+      "category": "callcenter"
+    },
+    {
+      "number": "0804963714",
+      "category": "scam"
+    },
+    {
+      "number": "0943719416",
+      "category": "scam"
+    },
+    {
+      "number": "0620211370",
+      "category": "scam"
+    },
+    {
+      "number": "0628544335",
+      "category": "scam"
+    },
+    {
+      "number": "028425011",
+      "category": "scam"
+    },
+    {
+      "number": "0818800947",
+      "category": "scam"
+    },
+    {
+      "number": "0661384246",
+      "category": "scam"
+    },
+    {
+      "number": "0841957237",
+      "category": "loan"
+    },
+    {
+      "number": "0802948798",
+      "category": "loan"
+    },
+    {
+      "number": "0855479943",
+      "category": "loan"
+    },
+    {
+      "number": "0815713437",
+      "category": "loan"
+    },
+    {
+      "number": "0834741674",
+      "category": "loan"
+    },
+    {
+      "number": "0947962401",
+      "category": "scam"
+    },
+    {
+      "number": "0949596884",
+      "category": "scam"
+    },
+    {
+      "number": "0969540560",
+      "category": "scam"
+    },
+    {
+      "number": "0993685868",
+      "category": "scam"
+    },
+    {
+      "number": "0619270023",
+      "category": "scam"
+    },
+    {
+      "number": "0626977288",
+      "category": "scam"
+    },
+    {
+      "number": "0633120702",
+      "category": "scam"
+    },
+    {
+      "number": "0823101217",
+      "category": "scam"
+    },
+    {
+      "number": "0882927391",
+      "category": "scam"
+    },
+    {
+      "number": "0802856016",
+      "category": "scam"
+    },
+    {
+      "number": "0827600380",
+      "category": "scam"
+    },
+    {
+      "number": "0611361088",
+      "category": "scam"
+    },
+    {
+      "number": "044004781",
+      "category": "scam"
+    },
+    {
+      "number": "0632150210",
+      "category": "scam"
+    },
+    {
+      "number": "0805531260",
+      "category": "scam"
+    },
+    {
+      "number": "0949581839",
+      "category": "scam"
+    },
+    {
+      "number": "0636468318",
+      "category": "scam"
+    },
+    {
+      "number": "0838976071",
+      "category": "scam"
+    },
+    {
+      "number": "0829719649",
+      "category": "scam"
+    },
+    {
+      "number": "0839135044",
+      "category": "scam"
+    },
+    {
+      "number": "0626321845",
+      "category": "scam"
+    },
+    {
+      "number": "020265899",
+      "category": "scam"
+    },
+    {
+      "number": "0617475924",
+      "category": "scam"
+    }
+  ]
+}
