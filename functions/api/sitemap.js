@@ -38,6 +38,9 @@ const THIN_NOINDEX = new Set([
 ]);
 
 const BLOG_SLUGS = [
+  'fake-bulk-order-advance-purchase-shop-scam',
+  'preorder-rare-collectible-deposit-scam',
+  'fake-celebrity-influencer-dm-scam',
   'atm-safety-skimmer-cardless-withdrawal',
   'kids-phone-parental-controls-purchases',
   'stranger-read-numbers-voice-face-harvest',
