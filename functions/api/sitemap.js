@@ -193,6 +193,7 @@ const BLOG_SLUGS = [
 ];
 
 const NEWS_SLUGS = [
+  '2026-12-13-police-warn-tomorrowland-thailand-ticket-resale-scam-pattaya',
   '2026-12-12-cib-commando-chatuchak-monk-mule-account-3-warrants-694k',
   '2026-12-12-cib-pakkret-romance-charity-investment-scam-cash-withdrawer-7-45m',
   '2026-12-11-cyber-police-maesot-mule-network-8-arrests-42-openers-235-accounts',
