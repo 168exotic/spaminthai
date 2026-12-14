@@ -2,6 +2,15 @@
 // Re-run after adding news:  node scripts/build-news-index.mjs
 export const NEWS = [
   {
+    "slug": "2026-12-13-police-region2-koh-sichang-cctv-ai-mule-account-warrant-roiet-suspect-52",
+    "title": "ตำรวจเกาะสีชังใช้กล้อง CCTV AI ตรวจจับใบหน้า รวบผู้ต้องหาคดีบัญชีม้าวัย 52 ตามหมายจับศาลจังหวัดร้อยเอ็ด",
+    "date": "2026-12-14",
+    "provinces": [
+      "roi-et",
+      "chonburi"
+    ]
+  },
+  {
     "slug": "2026-12-13-police-warn-tomorrowland-thailand-ticket-resale-scam-pattaya",
     "title": "ตร. เตือนมิจฉาชีพหลอกขายบัตรงาน Tomorrowland Thailand 2026 ที่พัทยา ผู้เสียหายจำนวนมากโอนเงินแล้วไม่ได้บัตร",
     "date": "2026-12-13",
