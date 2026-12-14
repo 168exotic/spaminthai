@@ -38,6 +38,9 @@ const THIN_NOINDEX = new Set([
 ]);
 
 const BLOG_SLUGS = [
+  'hired-as-company-director-corporate-mule-account',
+  'connected-apps-account-access-review',
+  'ransomware-small-shop-business-files-locked',
   'fake-bulk-order-advance-purchase-shop-scam',
   'preorder-rare-collectible-deposit-scam',
   'fake-celebrity-influencer-dm-scam',
