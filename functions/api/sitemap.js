@@ -199,6 +199,7 @@ const BLOG_SLUGS = [
 ];
 
 const NEWS_SLUGS = [
+  '2026-12-14-cib-crime-suppression-saraburi-company-director-fake-stock-app-200m',
   '2026-12-13-police-region2-koh-sichang-cctv-ai-mule-account-warrant-roiet-suspect-52',
   '2026-12-13-police-warn-tomorrowland-thailand-ticket-resale-scam-pattaya',
   '2026-12-12-cib-commando-chatuchak-monk-mule-account-3-warrants-694k',
