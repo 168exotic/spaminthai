@@ -2,6 +2,14 @@
 // Re-run after adding news:  node scripts/build-news-index.mjs
 export const NEWS = [
   {
+    "slug": "2026-12-14-cib-crime-suppression-saraburi-company-director-fake-stock-app-200m",
+    "title": "กองปราบฯ จับผู้ต้องหาวัย 37 กรรมการบริษัท คดีหลอกเทรดหุ้นผ่านแอปปลอม ผู้เสียหายสูญราว 200 ล้าน",
+    "date": "2026-12-15",
+    "provinces": [
+      "saraburi"
+    ]
+  },
+  {
     "slug": "2026-12-13-police-region2-koh-sichang-cctv-ai-mule-account-warrant-roiet-suspect-52",
     "title": "ตำรวจเกาะสีชังใช้กล้อง CCTV AI ตรวจจับใบหน้า รวบผู้ต้องหาคดีบัญชีม้าวัย 52 ตามหมายจับศาลจังหวัดร้อยเอ็ด",
     "date": "2026-12-14",
