@@ -38,6 +38,9 @@ const THIN_NOINDEX = new Set([
 ]);
 
 const BLOG_SLUGS = [
+  'digital-legacy-accounts-plan-for-family',
+  'unknown-tracker-airtag-following-you',
+  'cloud-storage-full-photos-deleted-phishing',
   'hired-as-company-director-corporate-mule-account',
   'connected-apps-account-access-review',
   'ransomware-small-shop-business-files-locked',
