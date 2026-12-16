@@ -38,6 +38,9 @@ const THIN_NOINDEX = new Set([
 ]);
 
 const BLOG_SLUGS = [
+  'hidden-camera-check-hotel-room',
+  'facebook-clone-account-impersonation',
+  'holiday-car-van-rental-deposit-scam',
   'digital-legacy-accounts-plan-for-family',
   'unknown-tracker-airtag-following-you',
   'cloud-storage-full-photos-deleted-phishing',
