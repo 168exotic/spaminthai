@@ -150,6 +150,36 @@ export function urlMayCarryPII(url) {
   return false;
 }
 
+/**
+ * Which kind of page a visitor installed the app from, for the Google Play install referrer.
+ * Only a fixed page group goes out — never the path itself, so a phone number in /check/<number>
+ * never reaches Google Play.
+ */
+export function installCampaignOf(pathname) {
+  const p = pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1') || '/';
+  if (p === '/' || p === '/index') return 'home';
+  if (/^\/check\/.+/.test(p)) return 'number_page';
+  if (p === '/check') return 'check';
+  if (p === '/blog' || p.startsWith('/blog/')) return 'blog';
+  if (p === '/guide' || p.startsWith('/guide/')) return 'guide';
+  if (p === '/news' || p.startsWith('/news/') || /^\/news-\d+$/.test(p)) return 'news';
+  if (p === '/prefix' || p.startsWith('/prefix/')) return 'prefix';
+  if (p === '/monthly' || p.startsWith('/monthly/')) return 'monthly';
+  if (p === '/report') return 'report';
+  if (/^\/[a-z-]+$/.test(p)) return 'page';
+  return 'other';
+}
+
+/**
+ * Google Play link with an install referrer, so Play Console (Acquisition reports) shows which
+ * part of spaminthai.com brought each install. Links that already carry a referrer stay as they are.
+ */
+export function withInstallReferrer(href, pathname) {
+  if (!href || !href.startsWith(PLAY) || /[?&]referrer=/.test(href)) return href;
+  const ref = `utm_source=spaminthai.com&utm_medium=website&utm_campaign=${installCampaignOf(pathname)}`;
+  return `${href}&referrer=${encodeURIComponent(ref)}`;
+}
+
 export function normalizePage(response, url) {
   if (typeof HTMLRewriter === 'undefined') return response;
   if (url.pathname.startsWith('/admin')) return response;
@@ -169,6 +199,9 @@ export function normalizePage(response, url) {
   const seen = { meta: false, ads: false, footer: false, layout: false, header: false };
 
   return new HTMLRewriter()
+    .on('a[href^="https://play.google.com/store/apps/details?id=com.jarvis.callblocker"]', {
+      element(el) { el.setAttribute('href', withInstallReferrer(el.getAttribute('href'), url.pathname)); },
+    })
     .on('meta[name="google-adsense-account"]', { element() { seen.meta = true; } })
     .on('script[src*="adsbygoogle.js"]', { element(el) { seen.ads = true; if (noAds) el.remove(); } })
     .on('ins.adsbygoogle', { element(el) { if (noAds) el.remove(); } })
