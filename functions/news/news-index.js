@@ -2,6 +2,20 @@
 // Re-run after adding news:  node scripts/build-news-index.mjs
 export const NEWS = [
   {
+    "slug": "2026-12-15-acsc-nationwide-weekly-6-12-dec-fake-shop-pages-5700-cases-222m",
+    "title": "ACSC เผยสัปดาห์ 6–12 ธ.ค. 2569 คดีโกงออนไลน์ 5,700 คดี เสียหายกว่า 222 ล้าน เตือนเพจร้านค้าปลอมช่วงปีใหม่",
+    "date": "2026-12-16",
+    "provinces": []
+  },
+  {
+    "slug": "2026-12-15-immigration-chiangkhong-laos-tonpheung-scam-network-27-thais-returned",
+    "title": "ลาวส่งตัว 27 คนไทยกลับทางด่านเชียงของ หลังกวาดล้างเครือข่ายสแกมเมอร์เมืองต้นผึ้ง พบ 1 รายมีหมายจับ",
+    "date": "2026-12-16",
+    "provinces": [
+      "chiang-rai"
+    ]
+  },
+  {
     "slug": "2026-12-14-cib-crime-suppression-saraburi-company-director-fake-stock-app-200m",
     "title": "กองปราบฯ จับผู้ต้องหาวัย 37 กรรมการบริษัท คดีหลอกเทรดหุ้นผ่านแอปปลอม ผู้เสียหายสูญราว 200 ล้าน",
     "date": "2026-12-15",
