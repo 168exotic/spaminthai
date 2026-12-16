@@ -23,4 +23,20 @@ for (const u of links) {
   ok(!/\.apk|\/download(\/|$)/.test(u), `no APK/download link: ${u}`);
 }
 
+// Every published blog article must be listed so AI assistants can find and cite it.
+// Articles not yet grouped by hand are added under LATEST_HEADING by scripts/build-llms-txt.mjs
+// (deploy.yml runs it), so a new daily article never breaks this test or leaves llms.txt stale.
+const { BLOG_POSTS } = await import('../functions/api/blog-posts.js');
+const { withAllPosts, LATEST_HEADING } = await import('./build-llms-txt.mjs');
+const served = withAllPosts(txt, BLOG_POSTS);
+for (const { slug } of BLOG_POSTS) {
+  ok(served.includes(`](https://spaminthai.com/blog/${slug})`), `llms.txt (as deployed) lists blog/${slug}`);
+}
+const fake = [{ slug: 'zz-test-new', title: 'ทดสอบ [ใหม่]', desc: 'คำอธิบาย' }];
+const withNew = withAllPosts(txt, fake);
+ok(withNew.includes('- [ทดสอบ ใหม่](https://spaminthai.com/blog/zz-test-new): คำอธิบาย'), 'new article added with title + desc (brackets stripped)');
+ok(withNew.indexOf(LATEST_HEADING) < withNew.indexOf('## เกี่ยวกับเว็บและนโยบาย'), 'auto section sits inside the Articles part');
+ok(withAllPosts(withNew, fake) === withNew, 'generator is idempotent');
+ok(withAllPosts(withNew, []) === withAllPosts(txt, []), 'auto section disappears once every article is grouped by hand');
+
 console.log(`test-llms-txt: ${n} checks passed`);
