@@ -202,6 +202,8 @@ const BLOG_SLUGS = [
 ];
 
 const NEWS_SLUGS = [
+  '2026-12-15-acsc-nationwide-weekly-6-12-dec-fake-shop-pages-5700-cases-222m',
+  '2026-12-15-immigration-chiangkhong-laos-tonpheung-scam-network-27-thais-returned',
   '2026-12-14-cib-crime-suppression-saraburi-company-director-fake-stock-app-200m',
   '2026-12-13-police-region2-koh-sichang-cctv-ai-mule-account-warrant-roiet-suspect-52',
   '2026-12-13-police-warn-tomorrowland-thailand-ticket-resale-scam-pattaya',
