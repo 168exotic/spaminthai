@@ -38,6 +38,9 @@ const THIN_NOINDEX = new Set([
 ]);
 
 const BLOG_SLUGS = [
+  'fake-forwarded-warning-family-line-group',
+  'phone-passcode-peek-theft-protection-settings',
+  'lucky-phone-number-buy-online-scam',
   'hidden-camera-check-hotel-room',
   'facebook-clone-account-impersonation',
   'holiday-car-van-rental-deposit-scam',
