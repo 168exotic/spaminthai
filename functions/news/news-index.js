@@ -25,7 +25,7 @@ export const NEWS = [
   },
   {
     "slug": "2026-12-16-thaipbs-verify-fake-online-shop-closing-deposit-warning",
-    "title": "Thai PBS Verify เตือนกลลวง \"ร้านค้าออนไลน์ปลอม\" ผู้ร้องเรียนโอนไป 8,000 บาท พอขอปิดร้านกลับถูกเรียกเงินมัดจำ 30,000 บาท",
+    "title": "Thai PBS Verify เผยเคสร้านค้าออนไลน์ปลอม ผู้ร้องจ่ายไป 8,000 บาท พอจะเลิกขายกลับถูกเรียกมัดจำเพิ่มอีก 30,000 บาท",
     "date": "2026-12-16",
     "provinces": []
   },
