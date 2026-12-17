@@ -205,6 +205,9 @@ const BLOG_SLUGS = [
 ];
 
 const NEWS_SLUGS = [
+  '2026-12-16-us-treasury-sanctions-laos-isp-cambodia-security-firms-scam-compounds',
+  '2026-12-16-thaipbs-verify-fake-online-shop-closing-deposit-warning',
+  '2026-12-16-rayong-paknamprasae-police-fake-court-officer-call-warning',
   '2026-12-15-acsc-nationwide-weekly-6-12-dec-fake-shop-pages-5700-cases-222m',
   '2026-12-15-immigration-chiangkhong-laos-tonpheung-scam-network-27-thais-returned',
   '2026-12-14-cib-crime-suppression-saraburi-company-director-fake-stock-app-200m',

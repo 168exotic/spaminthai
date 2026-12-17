@@ -16,6 +16,26 @@ export const NEWS = [
     ]
   },
   {
+    "slug": "2026-12-16-rayong-paknamprasae-police-fake-court-officer-call-warning",
+    "title": "ตำรวจปากน้ำประแสร์ ระยอง โพสต์คลิปเตือน สายอ้างเป็นนิติกรศาลแขวงระยอง ขอให้ส่งสายตรวจไปตามตัว \"จำเลย\" ตำรวจชี้อาจเป็นแผนแก๊งคอลเซ็นเตอร์",
+    "date": "2026-12-16",
+    "provinces": [
+      "rayong"
+    ]
+  },
+  {
+    "slug": "2026-12-16-thaipbs-verify-fake-online-shop-closing-deposit-warning",
+    "title": "Thai PBS Verify เตือนกลลวง \"ร้านค้าออนไลน์ปลอม\" ผู้ร้องเรียนโอนไป 8,000 บาท พอขอปิดร้านกลับถูกเรียกเงินมัดจำ 30,000 บาท",
+    "date": "2026-12-16",
+    "provinces": []
+  },
+  {
+    "slug": "2026-12-16-us-treasury-sanctions-laos-isp-cambodia-security-firms-scam-compounds",
+    "title": "สหรัฐฯ คว่ำบาตรผู้ให้บริการอินเทอร์เน็ตในลาว-บริษัท รปภ. กัมพูชา 5 แห่ง ระบุหนุนฐานสแกมเมอร์ ตามรายงานข่าวอ้างทางการสหรัฐฯ ชี้จ้างบริษัทในไทยวางสายถึงชายแดน",
+    "date": "2026-12-16",
+    "provinces": []
+  },
+  {
     "slug": "2026-12-14-cib-crime-suppression-saraburi-company-director-fake-stock-app-200m",
     "title": "กองปราบฯ จับผู้ต้องหาวัย 37 กรรมการบริษัท คดีหลอกเทรดหุ้นผ่านแอปปลอม ผู้เสียหายสูญราว 200 ล้าน",
     "date": "2026-12-15",
