@@ -2,6 +2,20 @@
 // Re-run after adding news:  node scripts/build-news-index.mjs
 export const NEWS = [
   {
+    "slug": "2026-12-17-cib-commando-dawn-operation-4-suspects-mule-account-cases-bangkok",
+    "title": "บก.ปพ. จับ 4 ผู้ต้องหาคดีบัญชีม้าในปฏิบัติการ \"รุ่งอรุณ\" รายหนึ่งปฏิเสธ อ้างส่งแค่สำเนาบัตร",
+    "date": "2026-12-17",
+    "provinces": [
+      "bangkok"
+    ]
+  },
+  {
+    "slug": "2026-12-17-cib-commando-mule-account-suspect-26-fake-resort-tiktok-booking-4500-baht",
+    "title": "จับผู้ต้องหาวัย 26 คดีบัญชีม้า โยงบัญชี TikTok อ้างเป็นรีสอร์ต หลอกโอนค่าห้อง 4,500 บาท",
+    "date": "2026-12-17",
+    "provinces": []
+  },
+  {
     "slug": "2026-12-15-acsc-nationwide-weekly-6-12-dec-fake-shop-pages-5700-cases-222m",
     "title": "ACSC เผยสัปดาห์ 6–12 ธ.ค. 2569 คดีโกงออนไลน์ 5,700 คดี เสียหายกว่า 222 ล้าน เตือนเพจร้านค้าปลอมช่วงปีใหม่",
     "date": "2026-12-16",
@@ -14,6 +28,12 @@ export const NEWS = [
     "provinces": [
       "chiang-rai"
     ]
+  },
+  {
+    "slug": "2026-12-16-nhso-sso-warn-fake-email-hospital-selection-survey-link",
+    "title": "สปสช.-ประกันสังคมเตือนอีเมลปลอมชวนเลือกโรงพยาบาล อ้างเลือกก่อนได้สิทธิก่อน ย้ำอย่ากดลิงก์",
+    "date": "2026-12-16",
+    "provinces": []
   },
   {
     "slug": "2026-12-16-rayong-paknamprasae-police-fake-court-officer-call-warning",
