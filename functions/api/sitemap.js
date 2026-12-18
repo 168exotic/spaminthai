@@ -38,6 +38,9 @@ const THIN_NOINDEX = new Set([
 ]);
 
 const BLOG_SLUGS = [
+  'fake-hospital-accident-relative-call',
+  'my-number-spoofed-people-call-back',
+  'record-phone-call-evidence-iphone-android',
   'fake-forwarded-warning-family-line-group',
   'phone-passcode-peek-theft-protection-settings',
   'lucky-phone-number-buy-online-scam',
