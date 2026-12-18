@@ -208,6 +208,9 @@ const BLOG_SLUGS = [
 ];
 
 const NEWS_SLUGS = [
+  '2026-12-17-cib-commando-dawn-operation-4-suspects-mule-account-cases-bangkok',
+  '2026-12-17-cib-commando-mule-account-suspect-26-fake-resort-tiktok-booking-4500-baht',
+  '2026-12-16-nhso-sso-warn-fake-email-hospital-selection-survey-link',
   '2026-12-16-us-treasury-sanctions-laos-isp-cambodia-security-firms-scam-compounds',
   '2026-12-16-thaipbs-verify-fake-online-shop-closing-deposit-warning',
   '2026-12-16-rayong-paknamprasae-police-fake-court-officer-call-warning',
