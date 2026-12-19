@@ -38,6 +38,9 @@ const THIN_NOINDEX = new Set([
 ]);
 
 const BLOG_SLUGS = [
+  'real-or-fake-court-summons-check',
+  'line-official-account-shield-badge-check',
+  'blocked-number-still-calling-why',
   'fake-hospital-accident-relative-call',
   'my-number-spoofed-people-call-back',
   'record-phone-call-evidence-iphone-android',
