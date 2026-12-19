@@ -70,8 +70,8 @@ const CATS = {scam:'มิจฉาชีพ/หลอกโอนเงิน',
 // Map the server verdict to a CSS class + icon. Falls back to a local
 // computation when the API response predates server-side scoring.
 const VMAP = {danger:{cls:'danger',icon:'🚨'}, caution:{cls:'warn',icon:'⚠️'}, safe:{cls:'safe',icon:'✅'}, unknown:{cls:'safe',icon:'🔍'}, official:{cls:'safe',icon:'🏛️'}};
-// ไอคอนเบอร์ทางการตามประเภท (server ส่ง kind: gov | bank | delivery)
-const OFFICIAL_ICON = {gov:'🏛️', bank:'🏦', delivery:'📦'};
+// ไอคอนเบอร์ทางการตามประเภท (server ส่ง kind: gov | bank | delivery | telco | company)
+const OFFICIAL_ICON = {gov:'🏛️', bank:'🏦', delivery:'📦', telco:'📱', company:'🏢'};
 
 // เบอร์สั้น 3–4 หลักที่ขึ้นต้นด้วย 1 เช่น 1333 หรือ 191 ส่งไปให้ระบบเช็คว่าเป็นเบอร์ทางการไหม
 function isShortCode(num){ return /^1\d{2,3}$/.test(num); }
@@ -104,6 +104,12 @@ function render(num, d){
   } else {
     disputeEl.hidden = true;
   }
+
+  // เบอร์ทางการไม่มีรายงาน จึงซ่อนปุ่มรายงานและตัวเลขรายงาน
+  const isOfficial = verdict === 'official';
+  const reportBox = document.getElementById('report');
+  if (reportBox) reportBox.style.display = isOfficial ? 'none' : '';
+  document.getElementById('rStats').style.display = isOfficial ? 'none' : '';
 
   const hasScore = typeof d.score === 'number' && n > 0;
   const carrierStat = d.carrierLabel
