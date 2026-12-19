@@ -54,6 +54,7 @@ import { handleBlogLatest } from './functions/api/blog-posts.js';
 import { handleFbLatest } from './functions/api/fb-latest.js';
 import { renderSearchPage } from './functions/search/search-page.js';
 import { matchMonthlyPath, renderMonthlyPage, renderMonthlyIndex } from './functions/monthly/render-monthly-page.js';
+import { matchWeeklyPath, renderWeeklyPage } from './functions/weekly/render-weekly-page.js';
 import { normalizePage } from './functions/site-chrome.js';
 import {
   handleMarketingFeedGet,
@@ -341,6 +342,9 @@ async function route(request, env, url, ctx) {
     // Province SEO pages: /thailand (index) and /<province> (77 provinces)
     // Mobile prefix SEO pages: /prefix (index) and /prefix/0xx (30 prefixes)
     if (request.method === 'GET' || request.method === 'HEAD') {
+      const wk = matchWeeklyPath(path);
+      if (wk?.type === 'page') return renderWeeklyPage(env);
+      if (wk?.type === 'redirect') return Response.redirect(url.origin + wk.to, 301);
       const mon = matchMonthlyPath(path);
       if (mon?.type === 'index') return renderMonthlyIndex();
       if (mon?.type === 'month') return renderMonthlyPage(mon.ym, env);
