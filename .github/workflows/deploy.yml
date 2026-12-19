@@ -59,6 +59,9 @@ jobs:
       - name: Re-paginate news listing (20 per page, short headlines)
         run: node scripts/paginate-news.mjs
 
+      - name: List every blog article in llms.txt (for AI assistants)
+        run: node scripts/build-llms-txt.mjs
+
       - name: Resolve Cloudflare credentials
         id: cf
         env:
